@@ -18,7 +18,7 @@ l=l||'fr';d.lang=l;d.setAttribute('data-l',l)})();
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>IA & Business Digital — Guide PDF · JL digital store</title>
-<meta name="description" content="Guide PDF de 69 pages, en édition française ou anglaise : de l'idée au premier test avec l'IA, avec fiches remplissables, prompts, scripts et cas corrigé. Aucun revenu garanti.">
+<meta name="description" content="Guide PDF de 69 pages (édition française ou anglaise) : de l'idée au premier test avec l'IA. Fiches, prompts, scripts. Aucun revenu garanti.">
 <link rel="canonical" href="https://jl-digital-store.pages.dev/">
 <meta property="og:type" content="product"><meta property="og:url" content="https://jl-digital-store.pages.dev/"><meta property="og:site_name" content="JL digital store">
 <meta property="og:title" content="IA & Business Digital — Guide PDF de 69 pages (édition française ou anglaise)">
@@ -106,7 +106,7 @@ footer{padding:30px 0 40px;font-size:13px;color:var(--mut)}
 <a class="btn" data-buy href="#">Obtenir le guide · 29,99 €</a>
 <span class="trust">Téléchargement immédiat du PDF · Paiement sécurisé via Whop</span>
 <a class="swap" href="?lang=en" data-lang="en" lang="fr">Vous préférez la version anglaise&nbsp;? Voir l'édition anglaise →</a>
-<picture><source srcset="img/mockup.webp" type="image/webp"><img class="ph" src="img/mockup.jpg" width="1200" height="900" alt="Le guide IA &amp; Business Digital affiché sur tablette et smartphone" loading="eager" fetchpriority="high" decoding="async"></picture></div>
+<picture><source srcset="img/mockup-800.webp 800w, img/mockup.webp 1200w" sizes="(max-width: 760px) calc(100vw - 36px), 724px" type="image/webp"><img class="ph" src="img/mockup.jpg" srcset="img/mockup-800.jpg 800w, img/mockup.jpg 1200w" sizes="(max-width: 760px) calc(100vw - 36px), 724px" width="1200" height="900" alt="Le guide IA &amp; Business Digital affiché sur tablette et smartphone" loading="eager" fetchpriority="high" decoding="async"></picture></div>
 <div class="en"><div class="kick">AI &amp; Digital Business · PDF guide</div>
 <h1>Your first online business with AI: a clear 30-day plan</h1>
 <p class="sub">For complete beginners (18+). Compare 12 business models, test one on a small budget and decide with real numbers. No hype, no income promises.</p>
@@ -114,7 +114,7 @@ footer{padding:30px 0 40px;font-size:13px;color:var(--mut)}
 <a class="btn" data-buy href="#">Get the guide · €29.99</a>
 <span class="trust">Instant PDF download · Secure payment via Whop</span>
 <a class="swap" href="?lang=fr" data-lang="fr" lang="en">Prefer the French edition? See the French edition →</a>
-<picture><source srcset="img/mockup-en.webp" type="image/webp"><img class="ph" src="img/mockup-en.jpg" width="1200" height="900" alt="The AI &amp; Digital Business guide shown on a tablet and a smartphone" loading="eager" fetchpriority="high" decoding="async"></picture></div>
+<picture><source srcset="img/mockup-en-800.webp 800w, img/mockup-en.webp 1200w" sizes="(max-width: 760px) calc(100vw - 36px), 724px" type="image/webp"><img class="ph" src="img/mockup-en.jpg" srcset="img/mockup-en-800.jpg 800w, img/mockup-en.jpg 1200w" sizes="(max-width: 760px) calc(100vw - 36px), 724px" width="1200" height="900" alt="The AI &amp; Digital Business guide shown on a tablet and a smartphone" loading="eager" fetchpriority="high" decoding="async"></picture></div>
 </div></div>
 
 <div class="w">
@@ -215,7 +215,7 @@ document.getElementById('cf').innerHTML=list(0);
 document.getElementById('ce').innerHTML=list(1);
 const TITLE={fr:"IA & Business Digital — Guide PDF · JL digital store",en:"AI & Digital Business — PDF guide · JL digital store"};
 const buyLinks=l=>document.querySelectorAll('[data-buy]').forEach(a=>{a.href=LINK[l]||LINK.en;a.target='_top'});
-const set=(l,save)=>{const d=document.documentElement;d.dataset.l=l;d.lang=l;document.title=TITLE[l];buyLinks(l);try{window.clarity&&clarity('set','langue',l)}catch(e){}document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang==l)));if(save){try{localStorage.setItem('jl-sales-lang',l)}catch(e){}try{const u=new URL(location.href);if(u.searchParams.has('lang')){u.searchParams.set('lang',l);history.replaceState(null,'',u)}}catch(e){}}};
+const set=(l,save)=>{const d=document.documentElement;d.dataset.l=l;d.lang=l;document.title=TITLE[l];buyLinks(l);try{window.clarity&&clarity('set','langue',l)}catch(e){}document.querySelectorAll('button[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang==l)));if(save){try{localStorage.setItem('jl-sales-lang',l)}catch(e){}try{const u=new URL(location.href);if(u.searchParams.has('lang')){u.searchParams.set('lang',l);history.replaceState(null,'',u)}}catch(e){}}};
 set(document.documentElement.dataset.l==='en'?'en':'fr',false); // langue déjà choisie dans <head>
 try{const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='fr')set(q,true)}catch(e){}
 document.addEventListener('click',e=>{
