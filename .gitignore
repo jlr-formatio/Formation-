@@ -1,0 +1,10 @@
+episodes/*/vo/
+episodes/*/segs/
+episodes/*/*.wav
+episodes/*/video_only.mp4
+episodes/*/concat.txt
+episodes/*/build.log
+episodes/*/check.jpg
+out/
+__pycache__/
+*.part.mp4
