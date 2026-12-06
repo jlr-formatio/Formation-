@@ -1,8 +1,8 @@
 # La Bible racontée — production quotidienne des Shorts (Le Fil des Alliances)
 
-Ce dossier (branche `bible-racontee-shorts` du dépôt `jlr-formatio/formation-`) contient tout ce qu'il faut pour fabriquer, chaque jour, un épisode vertical de la série **« La Bible racontée »**, publié par Jean Lucien RANDRIANIRINA RIVO à **7 h 00 (heure de Madagascar)** sur sa chaîne YouTube **Le Fil des Alliances** (youtube.com/@jeanlucienrandrianirina).
+Ce dossier (branche `bible-racontee-shorts` du dépôt `jlr-formatio/formation-`) contient tout ce qu'il faut pour fabriquer, chaque jour, un épisode vertical de la série **« La Bible racontée »**, publié par Jean Lucien RANDRIANIRINA RIVO à **21 h 00 (9 ora alina, heure de Madagascar)** sur sa chaîne YouTube **Le Fil des Alliances** (youtube.com/@jeanlucienrandrianirina).
 
-**Ne jamais toucher à la branche `main`** : c'est son site web en ligne. Ne jamais publier soi-même sur YouTube : il publie lui-même à 7 h.
+**Ne jamais toucher à la branche `main`** : c'est son site web en ligne. Ne jamais publier soi-même sur YouTube : il publie lui-même à 21 h. Le passage automatique tourne vers 14 h 41 pour que la vidéo soit prête bien avant.
 
 Il parle malgache : tous les messages qui lui sont adressés sont **en malgache, courts**. Le contenu des vidéos est **en français**.
 
@@ -25,7 +25,7 @@ Il parle malgache : tous les messages qui lui sont adressés sont **en malgache,
 6. `python3 engine/build.py episodes/epNN frames` : planche contact `check.jpg` (un cadre par plan). **La regarder** (outil Read), corriger ce qui cloche (éléments interdits, texte coupé, personnage raté, zone de sous-titres encombrée). Une seule correction, pas de boucle.
 7. `python3 engine/build.py episodes/epNN video` → `out/La Bible racontée - Épisode N.mp4` (≈ 6–8 min de rendu).
 8. **Livrer** : envoyer la vidéo avec SendUserFile, puis un message en malgache (format § 8). Puis notification push (outil PushNotification via ToolSearch, s'il existe).
-9. **Rappel seul** (épisode du jour déjà livré) : un message court en malgache : « Anio dia avoahy amin'ny 7 ora ny Épisode N (…). »
+9. **Rappel seul** (épisode du jour déjà livré) : un message court en malgache : « Anio dia avoahy amin'ny 9 ora alina ny Épisode N (…). »
 10. **Mettre à jour `journal.json`** (num, date_pub, passage, titre, statut « livré »), committer les fichiers de l'épisode (pas `vo/`, `segs/`, `out/`, `*.wav` : voir `.gitignore`) et pousser :
     `git -c push.negotiate=true push origin bible-racontee-shorts`.
     Si `engine/characters.py` a été créé ou enrichi, le committer aussi.
@@ -125,7 +125,7 @@ Après la ligne 30 : continuer dans l'ordre du récit biblique (Genèse 46–50,
 
 ```
 Short anio vonona : La Bible racontée – Épisode N (Référence).
-Avoahy amin'ny 7 ora ao amin'ny Le Fil des Alliances.
+Avoahy amin'ny 9 ora alina ao amin'ny Le Fil des Alliances.
 
 Titre : …
 Description : …
