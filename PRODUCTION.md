@@ -20,7 +20,7 @@ Il parle malgache : tous les messages qui lui sont adressés sont **en malgache,
    - `plan.py` : `NUM`, `TITLE` (titre court), `NEXT` (ce qui vient à l'épisode suivant, pour la carte de fin), `FRISE` (seulement épisodes 2 et 3, voir § 4) et `plan(tl)` ;
    - `shots.py` : un plan dessiné = une fonction `shot_XX(ctx, t, d)` (t = temps local, d = durée du plan), `SHOT_FN` ; commencer par `from characters import *` et réutiliser les personnages existants (§ 3, style « viral » et mouvement) ;
    - `music.py` : `cues(A)` (voir `engine/audio_lib.py` : `A.harp_bed`, `A.jingle`, `A.refrains`, `A.good_chord`, `A.waves`, bruitages `noise`, `pop`, `drop`…) ;
-   - `meta.md` : titre YouTube, description, hashtags, vidéo associée.
+   - `meta.md` : titre YouTube (choisi avec vidIQ, § 6), description, hashtags, vidéo associée.
 5. `python3 engine/build.py episodes/epNN tts` puis `… plan` : **durée totale ≤ 2:58** (le script refuse au-delà). Ajuster le texte si besoin.
 6. `python3 engine/build.py episodes/epNN frames` : planche contact `check.jpg` (un cadre par plan). **La regarder** (outil Read), corriger ce qui cloche (éléments interdits, texte coupé, personnage raté, zone de sous-titres encombrée). Une seule correction, pas de boucle.
 7. `python3 engine/build.py episodes/epNN video` → `out/La Bible racontée - Épisode N.mp4` (≈ 6–8 min de rendu).
@@ -91,6 +91,14 @@ Médaillons 0..6 = jours 1..7 (`core.medallion_icon`). Dans `plan.py` :
 - Trois hashtags pertinents (ex. #Bible #Genèse #Création).
 - Réglage : **« Non, elle n'est pas conçue pour les enfants »**.
 - Vidéo associée (Shorts → « Vidéo associée ») quand le récit correspond à un long épisode de la chaîne : Caïn et Abel (ép. 1), Noé (ép. 2), Abraham (ép. 3), Isaac (ép. 4), Jacob (ép. 5), Joseph (ép. 6), Moïse (ép. 7 à 10).
+
+### vidIQ (demandé par Jean Lucien le 07/12/2026 : « viral avec vidIQ »)
+
+Son compte vidIQ (connecteur vidIQ, outils `mcp__vidIQ__*` via ToolSearch) a **150 crédits par mois** (renouvelés le 4 de chaque mois). Une seule utilisation par épisode, pour le titre :
+1. `vidiq_balance` (gratuit). S'il reste moins de 5 crédits : sauter l'étape et le signaler en une ligne dans le message de livraison.
+2. Une fois `lines.py` écrit : **un seul appel** `vidiq_generate_titles` (5 crédits) avec `type: "short"`, `language: "fr"`, `regionCode: "FR"`, `numTitles: 5`, `title` = titre de travail, `description` = résumé du passage en deux phrases, `previousTitles` = titres des épisodes précédents (journal). Ne jamais relancer, même si les titres déçoivent.
+3. Garder le titre au **meilleur score qui reste fidèle au texte** (≤ 60 caractères, rien d'inventé, pas de promesse trompeuse) ; sinon garder le titre de travail. L'écrire dans `meta.md` (avec son score) et dans le message de livraison.
+4. **Jamais** de génération vidéo, de miniature ou d'image vidIQ (48 à 640 crédits par clip de 8 s : un épisode coûterait plus de 1 000 crédits), ni de publication par vidIQ, sauf demande expresse de sa part.
 
 ## 7. Plan des épisodes
 
