@@ -18,7 +18,7 @@ Il parle malgache : tous les messages qui lui sont adressés sont **en malgache,
 4. **Écrire l'épisode** dans `episodes/epNN/` (copier `episodes/ep01/` comme modèle) :
    - `lines.py` : répliques (`n..` = narrateur, `g..` = Voix de Dieu, citations exactes seulement ; `SUB` pour le texte affiché s'il diffère) ;
    - `plan.py` : `NUM`, `TITLE` (titre court), `NEXT` (ce qui vient à l'épisode suivant, pour la carte de fin), `FRISE` (seulement épisodes 2 et 3, voir § 4) et `plan(tl)` ;
-   - `shots.py` : un plan dessiné = une fonction `shot_XX(ctx, t, d)` (t = temps local, d = durée du plan), `SHOT_FN` ;
+   - `shots.py` : un plan dessiné = une fonction `shot_XX(ctx, t, d)` (t = temps local, d = durée du plan), `SHOT_FN` ; commencer par `from characters import *` et réutiliser les personnages existants (§ 3, style « viral » et mouvement) ;
    - `music.py` : `cues(A)` (voir `engine/audio_lib.py` : `A.harp_bed`, `A.jingle`, `A.refrains`, `A.good_chord`, `A.waves`, bruitages `noise`, `pop`, `drop`…) ;
    - `meta.md` : titre YouTube, description, hashtags, vidéo associée.
 5. `python3 engine/build.py episodes/epNN tts` puis `… plan` : **durée totale ≤ 2:58** (le script refuse au-delà). Ajuster le texte si besoin.
@@ -54,6 +54,14 @@ Il parle malgache : tous les messages qui lui sont adressés sont **en malgache,
 - **Dieu n'est jamais représenté** par un visage, une main ou une silhouette humaine : sa parole = lumière dorée sans source visible + voix ; l'Esprit = souffle lumineux (`breath()`).
 - Jamais de texte dans les dessins, sauf générique et carte de fin (gérés par le moteur).
 - Respect des étapes du récit : par exemple, pas de soleil avant le jour 4, pas d'animaux avant les jours 5–6.
+
+### Style « viral » et mouvement (à partir de l'épisode 2 — demandé par Jean Lucien le 07/12/2026)
+
+Dès l'épisode 2, chaque épisode doit être **viral et vivant** : le look « viral » s'applique d'abord aux **animaux** (épisode 2), puis aux humains (épisode 3 et suivants).
+- **Animaux déjà dessinés** dans `engine/characters.py` (à réutiliser tels quels) : `draw_poisson` (4 couleurs), `draw_grand_poisson` (« les grands poissons », paisible, jamais un monstre), `draw_oiseau` (4 couleurs, en vol ou posé). Grands yeux brillants, clignements, sourcils, joues rosées, nage et battements d'ailes permanents.
+- **Rien n'est jamais figé** : dans chaque plan, au moins un élément bouge en continu (personnage qui nage, vole, respire, cligne ; eau, nuages, bulles, feuilles), et **un petit événement visuel toutes les 3 à 4 s** (un personnage entre dans le cadre, une réaction de surprise ou de joie, un saut, un jet d'eau…) synchronisé avec la narration et un bruitage discret. Toujours **sans zoom**.
+- Dès qu'il y a des êtres vivants dans le récit, **un personnage expressif est visible dans la plupart des plans** ; leurs émotions suivent le récit.
+- Le soleil, la lune et les étoiles **n'ont jamais de visage** (ce sont des luminaires créés, pas des êtres) ; les animaux ne parlent jamais (sauf le serpent de Genèse 3, avec les seules paroles du texte).
 
 ### Personnages humains (à partir de l'épisode 3)
 
