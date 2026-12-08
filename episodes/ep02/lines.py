@@ -1,0 +1,35 @@
+# Épisode 2 — Genèse 1.14-23 (Louis Segond 1910). id, voix (N narrateur | G Voix de Dieu, citations exactes seulement), texte dit
+LINES = [
+ ("n01","N","Regarde là-haut… Le soleil. La lune. Des milliers d'étoiles."),
+ ("n02","N","Mais qui les a placés là ?"),
+ ("n03","N","Dieu avait déjà créé la lumière, la mer, et la terre couverte de plantes."),
+ ("n04","N","Mais le ciel était encore vide : ni soleil, ni lune, ni étoiles."),
+ ("n05","N","Alors Dieu dit :"),
+ ("g01","G","Qu'il y ait des luminaires dans l'étendue du ciel, pour séparer le jour d'avec la nuit !"),
+ ("n06","N","Un luminaire, c'est comme une grande lampe : quelque chose qui donne de la lumière."),
+ ("n07","N","Ce seront des signes pour marquer les époques, les jours et les années : un vrai calendrier dans le ciel !"),
+ ("n08","N","Et cela fut ainsi. Dieu fit les deux grands luminaires : le plus grand pour présider au jour, le plus petit pour présider à la nuit."),
+ ("n09","N","Présider, c'est diriger : le soleil pour le jour, la lune pour la nuit."),
+ ("n10","N","Il fit aussi les étoiles !"),
+ ("n11","N","Dieu les plaça dans le ciel pour éclairer la terre."),
+ ("n12","N","Dieu vit que cela était bon."),
+ ("n13","N","Ainsi, il y eut un soir, et il y eut un matin : ce fut le quatrième jour."),
+ ("n14","N","Ensuite, Dieu dit :"),
+ ("g02","G","Que les eaux produisent en abondance des animaux vivants, et que des oiseaux volent sur la terre vers l'étendue du ciel !"),
+ ("n15","N","Dieu créa les grands poissons : d'immenses animaux de la mer."),
+ ("n16","N","Et tous les animaux vivants qui nagent dans les eaux, en abondance, chacun selon son espèce."),
+ ("n17","N","Il créa aussi tout oiseau ailé, selon son espèce."),
+ ("n18","N","Dieu vit que cela était bon."),
+ ("n19","N","Puis Dieu les bénit, en disant :"),
+ ("g03","G","Soyez féconds, multipliez, et remplissez les eaux des mers. Et que les oiseaux multiplient sur la terre."),
+ ("n20","N","Être féconds, c'est avoir beaucoup de petits !"),
+ ("n21","N","Ainsi, il y eut un soir, et il y eut un matin : ce fut le cinquième jour."),
+ ("n22","N","Mais sur la terre ferme, pas encore un seul animal…"),
+ ("n23","N","Pour ne pas rater la suite, abonne-toi à la chaîne Le Fil des Alliances !"),
+ ("n24","N","Et toi, te souviens-tu de ce que Dieu a fait le quatrième jour ?"),
+ ("n25","N","Et le cinquième ?"),
+]
+# texte affiché en sous-titre quand il diffère du texte dit (guillemets, etc.)
+SUB = {
+ "g03":"Soyez féconds, multipliez, et remplissez les eaux des mers ; et que les oiseaux multiplient sur la terre.",
+}
