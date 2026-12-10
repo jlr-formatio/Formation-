@@ -68,6 +68,7 @@ Dès l'épisode 2, chaque épisode doit être **viral et vivant** : le look « v
 Jean Lucien veut des personnages **au look plus « viral »** : attachants, expressifs, très lisibles en Shorts.
 - Style : personnages 2D stylisés modernes, tête grande (≈ 1/3 de la hauteur), **grands yeux expressifs avec reflets**, sourcils mobiles, joues rosées, formes simples et propres, contour léger. Teintes de peau du Proche-Orient ancien (#C68A5E, #A86B45, #8D5A3B), cheveux sombres, tuniques simples aux couleurs terre (sable, ocre, olive, bleu indigo).
 - Émotions nettes (joie, surprise, peur, tristesse), **clignements d'yeux**, petits gestes (main levée, tête qui penche), bouche qui bouge seulement quand le personnage dit une parole citée du texte. Plans taille et gros plans de trois-quarts, qui accrochent l'œil.
+- Déjà créés : épisode 6 `draw_serpent` (rusé, jamais effrayant) ; épisode 7 habits de peau (`outfit='peau'`, dès Genèse 3.21) ; épisode 8 `draw_cain`, `draw_abel`, `draw_bebe`, `draw_baton` ; épisodes 9-10 `draw_noe`, `draw_femme_noe`, `draw_fils_noe('sem'|'cham'|'japhet')`, `draw_belle_fille(0..2)`, `draw_arche`. Émotions : 'joie', 'calme', 'surprise', 'triste', 'peur', 'colere', 'repos'.
 - Déjà créés (épisode 3) : `draw_adam` (l'homme) et `draw_eve` (la femme), poses `down`, `open`, `joy`, `wave`, `wave_out`, `reach`, `hold`, `pet`, `hand`, `rest` (`blend_pose` pour passer de l'une à l'autre), paupières `lid` (sommeil, réveil).
 - **Chaque personnage est dessiné par une fonction dans `engine/characters.py`** (fiche couleurs en docstring : peau, cheveux, yeux, vêtements, signes distinctifs). La créer à sa première apparition, puis **la réutiliser à l'identique** dans tous les épisodes suivants (cohérence d'un épisode à l'autre). Committer le fichier.
 - **Adam et Ève : pudeur absolue.** Avant Genèse 3.21 : cheveux longs et grandes feuilles/feuillage disposés comme un vêtement, cadrages taille, jamais de nudité. Après 3.21 : tuniques de peau.
@@ -83,7 +84,7 @@ Médaillons 0..6 = jours 1..7 (`core.medallion_icon`). Dans `plan.py` :
 
 ## 5. Son
 
-- Voix (`engine/tts.py`) : narrateur = voix féminine douce (fr_FR-siwis-medium) ; **Voix de Dieu** (ids `g..`) = voix masculine grave avec réverbération (fr_FR-tom-medium), sous-titres dorés. Une réplique ne doit contenir que des mots prononçables : pas de guillemets dans le texte dit (les mettre dans `SUB`).
+- Voix (`engine/tts.py`) : narrateur = voix féminine douce (fr_FR-siwis-medium) ; **Voix de Dieu** (ids `g..`) = voix masculine grave avec réverbération (fr_FR-tom-medium), sous-titres dorés. Serpent de Genèse 3 (voix `S`, ids `s..`) : voix grave et feutrée, sous-titres vert clair. Les autres paroles humaines citées sont lues par le narrateur (bouche du personnage animée avec `talk`). Une réplique ne doit contenir que des mots prononçables : pas de guillemets dans le texte dit (les mettre dans `SUB`).
 - Musique de synthèse douce (harpe, nappes, cloches) ; jingle au générique et à la carte de fin ; accord chaud sur « Dieu vit que cela était bon » ; bruitages discrets liés à l'image. La musique baisse automatiquement sous la voix. Loudness finale −15 LUFS.
 
 ## 6. Métadonnées YouTube (`meta.md`, et dans le message de livraison)
