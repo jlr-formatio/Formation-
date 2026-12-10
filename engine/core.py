@@ -517,7 +517,7 @@ def subtitles(ctx, T):
                 ctx.move_to(x + 3, y + 6); ctx.text_path(ln); ctx.set_source_rgba(0, 0, 0, 0.35 * a); ctx.fill()
                 ctx.move_to(x, y); ctx.text_path(ln)
                 ctx.set_line_join(cairo.LINE_JOIN_ROUND); ctx.set_line_width(12); ctx.set_source_rgba(*hx('#0b1028', 0.92 * a)); ctx.stroke_preserve()
-                ctx.set_source_rgba(*hx('#ffd877' if v == 'G' else '#ffffff', a)); ctx.fill()
+                ctx.set_source_rgba(*hx({'G': '#ffd877', 'S': '#bff0a8'}.get(v, '#ffffff'), a)); ctx.fill()
 
 # ================= compositeur et encodage =================
 XF = 0.6
