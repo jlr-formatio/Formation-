@@ -1,19 +1,19 @@
-# La Bible racontée — production quotidienne des Shorts (Le Fil des Alliances)
+# La Bible racontée — production des Shorts (Le Fil des Alliances)
 
-Ce dossier (branche `bible-racontee-shorts` du dépôt `jlr-formatio/formation-`) contient tout ce qu'il faut pour fabriquer, chaque jour, un épisode vertical de la série **« La Bible racontée »**, publié par Jean Lucien RANDRIANIRINA RIVO à **21 h 00 (9 ora alina, heure de Madagascar)** sur sa chaîne YouTube **Le Fil des Alliances** (youtube.com/@jeanlucienrandrianirina).
+Ce dossier (branche `bible-racontee-shorts` du dépôt `jlr-formatio/formation-`) contient tout ce qu'il faut pour fabriquer les épisodes verticaux de la série **« La Bible racontée »**, publiés par Jean Lucien RANDRIANIRINA RIVO **chaque jour à 19 h 00 (7 ora alina, heure de Madagascar)** sur sa chaîne YouTube **Le Fil des Alliances** (youtube.com/@jeanlucienrandrianirina).
 
-**Ne jamais toucher à la branche `main`** : c'est son site web en ligne. Ne jamais publier soi-même sur YouTube : il publie lui-même à 21 h. Le passage automatique tourne vers 14 h 41 pour que la vidéo soit prête bien avant.
+**Rythme (demandé par lui le 10/12/2026)** : les épisodes sont fabriqués **par lots de 7, une fois par semaine** (tâche planifiée du lundi 8 h 17, rattrapage le mardi 8 h 17), pour les 7 jours de publication du jeudi au mercredi suivant, avec titre, description et hashtags de chacun. Une autre tâche planifiée lui envoie **chaque jour à 18 h 45** la notification de publication (épisode du jour d'après `journal.json`). Lot en cours au 10/12/2026 : épisodes 4 (10 déc.) à 10 (16 déc.) ; lot suivant : 11 à 17 (17–23 déc.).
+
+**Ne jamais toucher à la branche `main`** : c'est son site web en ligne. Ne jamais publier soi-même sur YouTube : il publie lui-même à 19 h.
 
 Il parle malgache : tous les messages qui lui sont adressés sont **en malgache, courts**. Le contenu des vidéos est **en français**.
 
 ---
 
-## 1. Déroulé d'un passage quotidien
+## 1. Déroulé d'un lot hebdomadaire (7 épisodes)
 
 1. **Installer** : `sh engine/setup.sh` (bibliothèques Python, voix françaises, polices). Environ 2 min.
-2. **Choisir l'épisode** avec `journal.json` (date du jour = heure de Madagascar, UTC+3) :
-   - si une entrée a déjà `date_pub` = aujourd'hui → **pas de nouvel épisode** : envoyer seulement le rappel (étape 9) ;
-   - sinon : épisode N = dernier numéro du journal + 1, passage = ligne N du plan (§ 7) ; `date_pub` = aujourd'hui.
+2. **Choisir les épisodes** avec `journal.json` (dates à l'heure de Madagascar, UTC+3) : les 7 dates de publication du jeudi suivant au mercredi d'après. Pour chaque date sans entrée : épisode N = dernier numéro du journal + 1, passage = ligne N du plan (§ 7), `date_pub` = cette date. Fabriquer les épisodes dans l'ordre, chacun avec les étapes 3 à 7 et 10 ; envoyer chaque vidéo dès qu'elle est prête, puis un seul message récapitulatif (§ 8, un bloc par épisode avec sa date) et une notification push.
 3. **Texte biblique** : récupérer le passage exact en **Louis Segond 1910** (WebFetch, par ex. `https://www.biblegateway.com/passage/?search=Genèse+1:14-23&version=LSG`, ou info-bible.org). Les citations doivent être mot pour mot.
 4. **Écrire l'épisode** dans `episodes/epNN/` (copier `episodes/ep01/` comme modèle) :
    - `lines.py` : répliques (`n..` = narrateur, `g..` = Voix de Dieu, citations exactes seulement ; `SUB` pour le texte affiché s'il diffère) ;
@@ -24,8 +24,8 @@ Il parle malgache : tous les messages qui lui sont adressés sont **en malgache,
 5. `python3 engine/build.py episodes/epNN tts` puis `… plan` : **durée totale ≤ 2:58** (le script refuse au-delà). Ajuster le texte si besoin.
 6. `python3 engine/build.py episodes/epNN frames` : planche contact `check.jpg` (un cadre par plan). **La regarder** (outil Read), corriger ce qui cloche (éléments interdits, texte coupé, personnage raté, zone de sous-titres encombrée). Une seule correction, pas de boucle.
 7. `python3 engine/build.py episodes/epNN video` → `out/La Bible racontée - Épisode N.mp4` (≈ 6–8 min de rendu).
-8. **Livrer** : envoyer la vidéo avec SendUserFile, puis un message en malgache (format § 8). Puis notification push (outil PushNotification via ToolSearch, s'il existe).
-9. **Rappel seul** (épisode du jour déjà livré) : un message court en malgache : « Anio dia avoahy amin'ny 9 ora alina ny Épisode N (…). »
+8. **Livrer** : envoyer la vidéo avec SendUserFile ; à la fin du lot, un message en malgache (format § 8, un bloc par épisode) puis une notification push (outil PushNotification via ToolSearch).
+9. **Rappel quotidien** : fait par la tâche planifiée de 18 h 45 (« Amin'ny 7 ora alina : avoahy ny Épisode N – <titre>. »), pas par le lot.
 10. **Mettre à jour `journal.json`** (num, date_pub, passage, titre, statut « livré »), committer les fichiers de l'épisode (pas `vo/`, `segs/`, `out/`, `*.wav` : voir `.gitignore`) et pousser :
     `git -c push.negotiate=true push origin bible-racontee-shorts`.
     Si `engine/characters.py` a été créé ou enrichi, le committer aussi.
@@ -96,7 +96,7 @@ Médaillons 0..6 = jours 1..7 (`core.medallion_icon`). Dans `plan.py` :
 
 ### vidIQ (demandé par Jean Lucien le 07/12/2026 : « viral avec vidIQ »)
 
-Son compte vidIQ (connecteur vidIQ, outils `mcp__vidIQ__*` via ToolSearch) a **150 crédits par mois** (renouvelés le 4 de chaque mois). Une seule utilisation par épisode, pour le titre :
+Son compte vidIQ (connecteur vidIQ, outils `mcp__vidIQ__*` via ToolSearch) a **150 crédits par mois** (renouvelés le 4 de chaque mois ; un lot de 7 titres = 35 crédits). Une seule utilisation par épisode, pour le titre :
 1. `vidiq_balance` (gratuit). S'il reste moins de 5 crédits : sauter l'étape et le signaler en une ligne dans le message de livraison.
 2. Une fois `lines.py` écrit : **un seul appel** `vidiq_generate_titles` (5 crédits) avec `type: "short"`, `language: "fr"`, `regionCode: "FR"`, `numTitles: 5`, `title` = titre de travail, `description` = résumé du passage en deux phrases, `previousTitles` = titres des épisodes précédents (journal). Ne jamais relancer, même si les titres déçoivent.
 3. Garder le titre au **meilleur score qui reste fidèle au texte** (≤ 60 caractères, rien d'inventé, pas de promesse trompeuse) ; sinon garder le titre de travail. L'écrire dans `meta.md` (avec son score) et dans le message de livraison.
@@ -139,11 +139,14 @@ Son compte vidIQ (connecteur vidIQ, outils `mcp__vidIQ__*` via ToolSearch) a **1
 
 Après la ligne 30 : continuer dans l'ordre du récit biblique (Genèse 46–50, puis Exode, Josué, Juges, Ruth, 1–2 Samuel, 1–2 Rois, Jonas, Daniel, Esther, puis les Évangiles et les Actes), un récit de 10 à 25 versets par épisode, coupé à un endroit naturel ; ajouter chaque nouvelle ligne à ce tableau dans le commit.
 
+### Leçon de l'épisode 3 (9 déc. 2026)
+La version faite ailleurs (ChatGPT), au titre « Bible racontée Épisode 3 | … 🌍 » sans mots-clés ni hashtags et au style différent, a fait 4 vues en 24 h contre 208 et 218 pour les épisodes 1 et 2 publiés à la même heure. Garder le même style visuel, une accroche dès la 1re seconde et des titres à mots-clés + `#Bible #Genèse`.
+
 ## 8. Message de livraison (malgache)
 
 ```
-Short anio vonona : La Bible racontée – Épisode N (Référence).
-Avoahy amin'ny 9 ora alina ao amin'ny Le Fil des Alliances.
+<date de publication> — La Bible racontée – Épisode N (Référence).
+Avoahy amin'ny 7 ora alina ao amin'ny Le Fil des Alliances.
 
 Titre : …
 Description : …
