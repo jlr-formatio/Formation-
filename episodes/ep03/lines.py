@@ -1,0 +1,33 @@
+# Épisode 3 — Genèse 1.24 – 2.3 (Louis Segond 1910). id, voix (N narrateur | G Voix de Dieu, citations exactes seulement), texte dit
+LINES = [
+ ("n01","N","Écoute… Un rugissement ! Un bêlement !"),
+ ("n02","N","Mais qui Dieu a-t-il créé en tout dernier ?"),
+ ("n03","N","Le monde était déjà plein de plantes, de poissons et d'oiseaux."),
+ ("n04","N","Mais sur la terre ferme, pas encore un seul animal…"),
+ ("n05","N","Alors Dieu dit :"),
+ ("g01","G","Que la terre produise des animaux vivants selon leur espèce, du bétail, des reptiles et des animaux terrestres, selon leur espèce."),
+ ("n06","N","Et cela fut ainsi !"),
+ ("n07","N","Le bétail, comme les moutons. Les reptiles, comme les lézards. Et les bêtes sauvages, comme le lion !"),
+ ("n08","N","Dieu fit les animaux, chacun selon son espèce. Dieu vit que cela était bon."),
+ ("n09","N","Puis Dieu dit enfin :"),
+ ("g02","G","Faisons l'homme à notre image, selon notre ressemblance."),
+ ("n10","N","Dieu créa l'homme à son image, il le créa à l'image de Dieu, il créa l'homme et la femme."),
+ ("n11","N","À l'image de Dieu : aucun animal n'a reçu cet honneur !"),
+ ("n12","N","Dieu les bénit, et Dieu leur dit :"),
+ ("g03","G","Soyez féconds, multipliez, remplissez la terre."),
+ ("n13","N","Avoir des enfants, et remplir toute la terre !"),
+ ("n14","N","Dieu leur dit aussi de dominer sur les poissons, les oiseaux et tous les animaux : les diriger et en prendre soin, comme de bons rois."),
+ ("n15","N","Dieu leur donna pour nourriture les plantes à graines et les fruits des arbres."),
+ ("n16","N","Et aux animaux, toute herbe verte."),
+ ("n17","N","Dieu vit tout ce qu'il avait fait, et voici, cela était très bon !"),
+ ("n18","N","Ainsi, il y eut un soir, et il y eut un matin : ce fut le sixième jour."),
+ ("n19","N","Ainsi furent achevés les cieux et la terre, et tout ce qui les remplit."),
+ ("n20","N","Le septième jour, Dieu acheva son œuvre, et il se reposa."),
+ ("n21","N","Pour Dieu, se reposer, ce n'est pas être fatigué : c'est s'arrêter, car tout est terminé."),
+ ("n22","N","Dieu bénit le septième jour, et il le sanctifia : il en fit un jour à part."),
+ ("n23","N","Pour voir la suite, abonne-toi à la chaîne Le Fil des Alliances !"),
+ ("n24","N","Et toi, te souviens-tu de ce que Dieu a créé le sixième jour ?"),
+ ("n25","N","Et qu'a-t-il fait le septième ?"),
+]
+# texte affiché en sous-titre quand il diffère du texte dit (guillemets, etc.)
+SUB = {}

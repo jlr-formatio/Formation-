@@ -7,6 +7,7 @@ class Timeline:
         self.place = {}; self.T = 0.0; self.M = {}; self.shots = []
         self.refrain_ids = []   # ids des lignes « Il y eut un soir… » (étalonnage + motif + médaillon)
         self.quiz = []          # instants des « ding » de la question finale
+        self.extra_dings = []   # médaillons allumés sans refrain (ex. 7e jour, épisode 3)
     def say(self, i, gap=0.6):
         self.T += gap; self.place[i] = self.T; self.T += self.SPEECH[i]
     def end(self, i): return self.place[i] + self.SPEECH[i]
@@ -18,7 +19,7 @@ class Timeline:
     def finalize(self):
         self.TOTAL = round(self.T, 2)
         self.REFRAINS = [(self.place[i], self.SPEECH[i]) for i in self.refrain_ids]
-        self.DINGS = [self.end(i) - 0.35 for i in self.refrain_ids]
+        self.DINGS = [self.end(i) - 0.35 for i in self.refrain_ids] + list(self.extra_dings)
         self.QDINGS = list(self.quiz)
         self.SHOT_TIMES = []
         for k, n in enumerate(self.shots):

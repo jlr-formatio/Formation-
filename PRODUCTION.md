@@ -58,7 +58,7 @@ Il parle malgache : tous les messages qui lui sont adressés sont **en malgache,
 ### Style « viral » et mouvement (à partir de l'épisode 2 — demandé par Jean Lucien le 07/12/2026)
 
 Dès l'épisode 2, chaque épisode doit être **viral et vivant** : le look « viral » s'applique d'abord aux **animaux** (épisode 2), puis aux humains (épisode 3 et suivants).
-- **Animaux déjà dessinés** dans `engine/characters.py` (à réutiliser tels quels) : `draw_poisson` (4 couleurs), `draw_grand_poisson` (« les grands poissons », paisible, jamais un monstre), `draw_oiseau` (4 couleurs, en vol ou posé). Grands yeux brillants, clignements, sourcils, joues rosées, nage et battements d'ailes permanents.
+- **Animaux déjà dessinés** dans `engine/characters.py` (à réutiliser tels quels) : `draw_poisson` (4 couleurs), `draw_grand_poisson` (« les grands poissons », paisible, jamais un monstre), `draw_oiseau` (4 couleurs, en vol ou posé) ; depuis l'épisode 3 : `draw_mouton`, `draw_lion` (lionne : `mane=False`), `draw_lezard`, `draw_lapin`. Grands yeux brillants, clignements, sourcils, joues rosées, nage et battements d'ailes permanents.
 - **Rien n'est jamais figé** : dans chaque plan, au moins un élément bouge en continu (personnage qui nage, vole, respire, cligne ; eau, nuages, bulles, feuilles), et **un petit événement visuel toutes les 3 à 4 s** (un personnage entre dans le cadre, une réaction de surprise ou de joie, un saut, un jet d'eau…) synchronisé avec la narration et un bruitage discret. Toujours **sans zoom**.
 - Dès qu'il y a des êtres vivants dans le récit, **un personnage expressif est visible dans la plupart des plans** ; leurs émotions suivent le récit.
 - Le soleil, la lune et les étoiles **n'ont jamais de visage** (ce sont des luminaires créés, pas des êtres) ; les animaux ne parlent jamais (sauf le serpent de Genèse 3, avec les seules paroles du texte).
@@ -68,6 +68,7 @@ Dès l'épisode 2, chaque épisode doit être **viral et vivant** : le look « v
 Jean Lucien veut des personnages **au look plus « viral »** : attachants, expressifs, très lisibles en Shorts.
 - Style : personnages 2D stylisés modernes, tête grande (≈ 1/3 de la hauteur), **grands yeux expressifs avec reflets**, sourcils mobiles, joues rosées, formes simples et propres, contour léger. Teintes de peau du Proche-Orient ancien (#C68A5E, #A86B45, #8D5A3B), cheveux sombres, tuniques simples aux couleurs terre (sable, ocre, olive, bleu indigo).
 - Émotions nettes (joie, surprise, peur, tristesse), **clignements d'yeux**, petits gestes (main levée, tête qui penche), bouche qui bouge seulement quand le personnage dit une parole citée du texte. Plans taille et gros plans de trois-quarts, qui accrochent l'œil.
+- Déjà créés (épisode 3) : `draw_adam` (l'homme) et `draw_eve` (la femme), poses `down`, `open`, `joy`, `wave`, `wave_out`, `reach`, `hold`, `pet`, `hand`, `rest` (`blend_pose` pour passer de l'une à l'autre), paupières `lid` (sommeil, réveil).
 - **Chaque personnage est dessiné par une fonction dans `engine/characters.py`** (fiche couleurs en docstring : peau, cheveux, yeux, vêtements, signes distinctifs). La créer à sa première apparition, puis **la réutiliser à l'identique** dans tous les épisodes suivants (cohérence d'un épisode à l'autre). Committer le fichier.
 - **Adam et Ève : pudeur absolue.** Avant Genèse 3.21 : cheveux longs et grandes feuilles/feuillage disposés comme un vêtement, cadrages taille, jamais de nudité. Après 3.21 : tuniques de peau.
 - Le fruit défendu n'est **pas une pomme** (le texte dit « fruit ») : fruit rond générique. Le serpent est un serpent rusé, pas un dragon, pas effrayant.
@@ -77,6 +78,7 @@ Jean Lucien veut des personnages **au look plus « viral »** : attachants, expr
 Médaillons 0..6 = jours 1..7 (`core.medallion_icon`). Dans `plan.py` :
 - épisode 2 (jours 4–5) : `FRISE = {'days': [3, 4], 'already': 3, 'quiz': [3, 4], 'on_from': '<dernier plan>'}` et `tl.refrain_ids` = les deux répliques « Il y eut un soir… » ;
 - épisode 3 (jours 6–7) : `FRISE = {'days': [5, 6], 'already': 5, ...}` (le 7e jour n'a pas de refrain : allumer le médaillon 6 avec une réplique choisie, en l'ajoutant à `refrain_ids` seulement si c'est un « Il y eut un soir… » ; sinon utiliser `tl.quiz`).
+  (Fait à l'épisode 3 : `tl.extra_dings = [tl.end('n22') - 0.35]` dans `plan.py` allume le médaillon du 7e jour sans refrain ni étalonnage du soir.)
 - Après l'épisode 3 : `FRISE = None`.
 
 ## 5. Son
