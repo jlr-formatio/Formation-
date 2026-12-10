@@ -518,6 +518,28 @@ def _leaf_tunic(ctx, t, cols, flowers=False, ph=0.0):
                 ctx.set_source_rgba(*hx('#fff4f6')); ellipse_path(ctx, fx + math.cos(a) * 9, fy + math.sin(a) * 9, 8, 6, a); ctx.fill()
             ctx.arc(fx, fy, 5, 0, 2 * PI); ctx.set_source_rgba(*hx('#f6c453')); ctx.fill()
 
+def _skin_tunic(ctx, t, cols, female=False):
+    """Habits de peau donnés par l'Éternel Dieu (Genèse 3.21) : tunique de cuir souple, bordure de fourrure, cordelette."""
+    def path():
+        ctx.move_to(-58, 112); ctx.curve_to(-20, 140, 20, 140, 58, 112)
+        ctx.curve_to(110, 118, 150, 140, 156, 190); ctx.curve_to(150, 300, 136, 420, 130, 560)
+        ctx.line_to(-130, 560); ctx.curve_to(-136, 420, -150, 300, -156, 190); ctx.curve_to(-150, 140, -110, 118, -58, 112); ctx.close_path()
+    path(); ctx.set_source(lg(-150, 110, 150, 560, [(0, cols[0], 1), (1, cols[1], 1)])); ctx.fill()
+    ctx.save(); path(); ctx.clip()
+    v = seeded(60, 23 if female else 29)
+    for i in range(14):   # taches et plis du cuir
+        a, b, c = v[i * 3:i * 3 + 3]
+        ctx.set_source_rgba(*hx(cols[2], 0.35)); ellipse_path(ctx, -140 + a * 280, 160 + b * 400, 18 + 20 * c, 8 + 8 * c, a * 3); ctx.fill()
+    ctx.set_line_width(3); ctx.set_dash([8, 7]); ctx.set_source_rgba(*hx(cols[3], 0.8))
+    ctx.move_to(-110, 200); ctx.curve_to(-60, 230, 60, 230, 110, 200); ctx.stroke(); ctx.set_dash([])
+    ctx.restore()
+    path(); _outline(ctx, 3)
+    for k in range(9):   # bordure de fourrure à l'encolure
+        a = PI * (0.1 + 0.8 * k / 8)
+        ctx.arc(-math.cos(a) * 62, 118 + math.sin(a) * 18, 13, 0, 2 * PI); ctx.set_source_rgba(*hx(cols[4])); ctx.fill()
+    ctx.set_line_width(9); ctx.set_source_rgba(*hx('#6a4a2a')); ctx.move_to(-140, 400); ctx.curve_to(-50, 420, 50, 420, 140, 400); ctx.stroke()
+    ctx.arc(60, 414, 10, 0, 2 * PI); ctx.set_source_rgba(*hx('#6a4a2a')); ctx.fill()
+
 def _face(ctx, t, skin, turn, emotion, ph, look, lid, blink, talk):
     fx = 24 * turn
     ctx.set_source(rg(-20 + fx, -30, 10, 120, [(0, shade(skin, -0.12), 1), (1, shade(skin, 0.06), 1)]))
@@ -530,7 +552,7 @@ def _face(ctx, t, skin, turn, emotion, ph, look, lid, blink, talk):
     ctx.move_to(fx * 1.5 + 2, 34); ctx.curve_to(fx * 1.5 + 8, 44, fx * 1.5 + 4, 50, fx * 1.5 - 4, 50); ctx.stroke()
     mouth(ctx, fx * 1.4, 70, 34, emotion, talk)
 
-def _human(ctx, x, y, s, t, facing, emotion, ph, pose, look, lid, blink, talk, skin, hair, tunic, female, tilt):
+def _human(ctx, x, y, s, t, facing, emotion, ph, pose, look, lid, blink, talk, skin, hair, tunic, female, tilt, outfit='feuilles'):
     ctx.save(); ctx.translate(x, y + math.sin(t * 1.6 + ph) * 3 * s); ctx.scale(facing * s, s)
     turn = 0.55
     la1, la2, ra1, ra2 = _pose(pose)
@@ -543,12 +565,18 @@ def _human(ctx, x, y, s, t, facing, emotion, ph, pose, look, lid, blink, talk, s
     # cou
     rr(ctx, -30, 70, 60, 70, 20); ctx.set_source_rgba(*hx(shade(skin, 0.12))); ctx.fill()
     # bras (derrière le corps quand ils pendent : dessinés après la tunique, pour les gestes)
-    _leaf_tunic(ctx, t, tunic, flowers=female, ph=ph)
+    leather = ('#c9925a', '#9a6a3c', '#7a4f2a', '#f2dcb8', '#efe2c8') if female else ('#a8784a', '#7a5232', '#5e3c22', '#e8cfa8', '#e6d6bc')
+    if outfit == 'peau': _skin_tunic(ctx, t, leather, female)
+    else: _leaf_tunic(ctx, t, tunic, flowers=female, ph=ph)
     w = 46 if not female else 40
     _arm(ctx, -136, 178, la1, la2, 150, 138, w, skin)
     _arm(ctx, 136, 178, ra1, ra2, 150, 138, w, skin)
-    for sd in (-1, 1):   # épaulettes de feuilles
-        _leaf(ctx, sd * 128, 170, 70, 26, sd * 1.1 + PI, tunic[3]); _leaf(ctx, sd * 146, 186, 62, 22, sd * 1.5 + PI, tunic[4])
+    for sd in (-1, 1):   # épaulettes de feuilles, ou manches courtes de cuir
+        if outfit == 'peau':
+            ellipse_path(ctx, sd * 140, 192, 34, 40, sd * 0.3); ctx.set_source_rgba(*hx(leather[1])); ctx.fill_preserve(); _outline(ctx, 2.5)
+            ctx.arc(sd * 146, 228, 10, 0, 2 * PI); ctx.set_source_rgba(*hx(leather[4])); ctx.fill()
+        else:
+            _leaf(ctx, sd * 128, 170, 70, 26, sd * 1.1 + PI, tunic[3]); _leaf(ctx, sd * 146, 186, 62, 22, sd * 1.5 + PI, tunic[4])
     if female:   # mèches devant les épaules
         for sd in (-1, 1):
             ctx.move_to(sd * 70, 0); ctx.curve_to(sd * 108, 80, sd * 120, 180, sd * 108, 300); ctx.curve_to(sd * 90, 300, sd * 80, 200, sd * 76, 120); ctx.close_path()
@@ -580,21 +608,71 @@ def _human(ctx, x, y, s, t, facing, emotion, ph, pose, look, lid, blink, talk, s
     ctx.restore()
     ctx.restore()
 
-def draw_adam(ctx, x, y, s, t, facing=1, emotion='joie', ph=0.0, pose='down', look=(0.3, 0.0), lid=1.0, blink=True, tilt=0.0):
+def draw_adam(ctx, x, y, s, t, facing=1, emotion='joie', ph=0.0, pose='down', look=(0.3, 0.0), lid=1.0, blink=True, tilt=0.0, talk=0.0, outfit='feuilles'):
     """L'homme (Adam), Genèse 1.27. Plans taille uniquement ; avant Genèse 3.21 : tunique de grandes feuilles.
     Fiche : peau #A86B45, cheveux courts brun très sombre #2A1A12 (reflet #4A3022) à frange ondulée,
     grands yeux bruns (#9A6A42 / #4A2C1A) à deux reflets, sourcils épais, joues rosées,
     tunique de feuilles vert olive (#4F7F3A, #3E6B2E, #6A9A48, #5C8C3E, #7FAF55), épaules larges.
     (x, y) = centre de la tête ; la tête (rayon ~100*s) fait environ un tiers de la hauteur visible (600*s jusqu'à la taille).
-    pose : 'down', 'open', 'wave', 'reach', 'hold', 'pet', 'hand', 'rest' ou tuple (voir POSES / blend_pose)."""
-    _human(ctx, x, y, s, t, facing, emotion, ph, pose, look, lid, blink, 0.0, '#a86b45', ('#4a3022', '#2a1a12'),
-           ('#5c8c3e', '#3e6b2e', '#4f7f3a', '#6a9a48', '#7faf55'), False, tilt)
+    pose : 'down', 'open', 'wave', 'reach', 'hold', 'pet', 'hand', 'rest' ou tuple (voir POSES / blend_pose).
+    outfit : 'feuilles' (jusqu'à Genèse 3.20) ou 'peau' (habits de peau dès Genèse 3.21 : cuir brun #A8784A, fourrure #E6D6BC, cordelette)."""
+    _human(ctx, x, y, s, t, facing, emotion, ph, pose, look, lid, blink, talk, '#a86b45', ('#4a3022', '#2a1a12'),
+           ('#5c8c3e', '#3e6b2e', '#4f7f3a', '#6a9a48', '#7faf55'), False, tilt, outfit)
 
-def draw_eve(ctx, x, y, s, t, facing=1, emotion='joie', ph=0.0, pose='down', look=(0.3, 0.0), lid=1.0, blink=True, tilt=0.0):
+def draw_eve(ctx, x, y, s, t, facing=1, emotion='joie', ph=0.0, pose='down', look=(0.3, 0.0), lid=1.0, blink=True, tilt=0.0, talk=0.0, outfit='feuilles'):
     """La femme (Ève), Genèse 1.27. Plans taille uniquement ; avant Genèse 3.21 : tunique de feuilles fleurie.
     Fiche : peau #C68A5E, longs cheveux brun noir #2B1B14 (reflet #5A3A28) tombant dans le dos et devant les épaules,
     fleur rose #FFD0DC à cœur doré dans les cheveux (côté gauche), grands yeux bruns à deux reflets, joues rosées,
     tunique de feuilles vert tendre (#6FAF55, #4E8F3E, #5FA04A, #7DBE5E, #94CF6E) semée de petites fleurs blanches.
     (x, y) = centre de la tête ; mêmes proportions et poses que draw_adam."""
-    _human(ctx, x, y, s, t, facing, emotion, ph, pose, look, lid, blink, 0.0, '#c68a5e', ('#5a3a28', '#2b1b14'),
-           ('#7dbe5e', '#4e8f3e', '#5fa04a', '#6faf55', '#94cf6e'), True, tilt)
+    _human(ctx, x, y, s, t, facing, emotion, ph, pose, look, lid, blink, talk, '#c68a5e', ('#5a3a28', '#2b1b14'),
+           ('#7dbe5e', '#4e8f3e', '#5fa04a', '#6faf55', '#94cf6e'), True, tilt, outfit)
+
+# ================================================================ Genèse 3 : le serpent (épisode 6)
+SERPENT_IRIS = ('#ffe08a', '#e0a020', '#6a3a08')
+
+def draw_serpent(ctx, x, y, s, t, facing=1, ph=0.0, talk=0.0, tongue=0.0, wink=0.0, sly=1.0, length=1.0, drop=260):
+    """Le serpent « le plus rusé de tous les animaux des champs » (Genèse 3.1) — rusé, jamais effrayant : ni dragon, ni crocs.
+    Fiche : corps vert feuille #4F9A44 → #6CC04A, ventre crème #E8F0B0, losanges or #E0B83A sur le dos, tête ronde,
+    yeux ambre (#FFE08A / #E0A020) aux paupières mi-closes, un sourcil levé, sourire en coin, langue fourchue rose.
+    (x, y) = centre de la tête ; le corps descend en S derrière elle (drop = hauteur). talk (0..1) : il parle
+    (seulement les paroles du texte) ; wink : clin d'œil ; sly (0..1) : regard rusé (paupières mi-closes)."""
+    ctx.save(); ctx.translate(x, y); ctx.scale(facing * s, s)
+    n = 46
+    pts = []
+    for k in range(n):
+        u = k / (n - 1)
+        px = -40 - 170 * u * length + 40 * math.sin(u * 5 + t * 1.3 + ph) * u
+        py = 26 + drop * u * length + 30 * math.sin(u * 7 - t * 1.6 + ph) * u
+        pts.append((px, py, 30 * (1 - 0.65 * u) + 5))
+    for (px, py, r) in reversed(pts):
+        ctx.arc(px, py, r + 2.5, 0, 2 * PI); ctx.set_source_rgba(*hx(INK, 0.32)); ctx.fill()
+    for i, (px, py, r) in enumerate(reversed(pts)):
+        ctx.arc(px, py, r, 0, 2 * PI); ctx.set_source(rg(px - r * 0.3, py - r * 0.4, 1, r * 1.1, [(0, '#7cd056', 1), (1, '#3f8a3a', 1)])); ctx.fill()
+    for k in range(3, n - 4, 4):
+        px, py, r = pts[k]
+        ctx.save(); ctx.translate(px, py - r * 0.25); ctx.rotate(0.6)
+        ctx.rectangle(-r * 0.28, -r * 0.28, r * 0.56, r * 0.56); ctx.set_source_rgba(*hx('#e0b83a', 0.9)); ctx.fill(); ctx.restore()
+        ctx.set_source_rgba(*hx('#e8f0b0', 0.8)); ellipse_path(ctx, px + r * 0.2, py + r * 0.55, r * 0.6, r * 0.25); ctx.fill()
+    # tête
+    ctx.rotate(0.05 * math.sin(t * 1.7 + ph))
+    ellipse_path(ctx, 0, 0, 66, 46); ctx.set_source(lg(0, -46, 0, 46, [(0, '#76cc52', 1), (1, '#4f9a44', 1)])); ctx.fill_preserve(); _outline(ctx, 3)
+    ctx.set_source_rgba(*hx('#e8f0b0')); ellipse_path(ctx, 14, 26, 46, 16); ctx.fill()
+    ctx.set_source_rgba(*hx('#e0b83a', 0.85)); ellipse_path(ctx, -20, -30, 14, 7, -0.2); ctx.fill()
+    lid = 1.0 - 0.45 * sly
+    eye(ctx, 2, -12, 19, t, ph=ph, look=(0.5, 0.1), emotion='calme', blink=False, iris=SERPENT_IRIS, lid=lid)
+    eye(ctx, 34, -14, 16, t, ph=ph, look=(0.5, 0.1), emotion='calme', blink=False, iris=SERPENT_IRIS, lid=lid * (1 - wink))
+    brow(ctx, 2, -36, 20, 'calme', col='#2f6a2a'); brow(ctx, 36, -40, 18, 'surprise', side=-1, col='#2f6a2a')
+    ctx.set_source_rgba(*hx('#2f6a2a')); ctx.arc(58, -2, 3, 0, 2 * PI); ctx.fill(); ctx.arc(64, 2, 3, 0, 2 * PI); ctx.fill()
+    if talk > 0.05:
+        h = 6 + 12 * talk
+        ellipse_path(ctx, 44, 16 + h * 0.3, 14, h); ctx.set_source_rgba(*hx('#5a2a22')); ctx.fill()
+    else:
+        ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_line_width(4); ctx.set_source_rgba(*hx('#2a4a20'))
+        ctx.move_to(22, 16); ctx.curve_to(36, 22, 50, 20, 60, 8); ctx.stroke()
+        ctx.move_to(60, 8); ctx.line_to(64, 2); ctx.stroke()
+    if tongue > 0.02:
+        L = 40 * tongue
+        ctx.set_line_width(4); ctx.set_source_rgba(*hx('#ff6f8a')); ctx.move_to(64, 12); ctx.line_to(64 + L, 14); ctx.stroke()
+        ctx.move_to(64 + L, 14); ctx.line_to(72 + L, 8); ctx.move_to(64 + L, 14); ctx.line_to(72 + L, 20); ctx.stroke()
+    ctx.restore()
