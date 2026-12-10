@@ -1,0 +1,25 @@
+# Épisode 10 — Genèse 7.1-24 (Louis Segond 1910). id, voix (N narrateur | G Voix de Dieu, citations exactes seulement), texte dit
+LINES = [
+ ("n01","N","Quarante jours et quarante nuits de pluie… et une porte fermée par Dieu lui-même."),
+ ("n02","N","Qui était à l'abri ?"),
+ ("n03","N","L'Éternel dit à Noé :"),
+ ("g01","G","Entre dans l'arche, toi et toute ta maison ; car je t'ai vu juste devant moi parmi cette génération."),
+ ("n04","N","Toute ta maison, c'est toute sa famille : sa femme, ses trois fils et leurs femmes. Huit personnes en tout !"),
+ ("n05","N","Encore sept jours, et la pluie tomberait quarante jours et quarante nuits."),
+ ("n06","N","Noé exécuta tout ce que l'Éternel lui avait ordonné. Il avait six cents ans !"),
+ ("n07","N","Noé entra dans l'arche avec ses fils, sa femme et les femmes de ses fils."),
+ ("n08","N","Et les animaux entrèrent auprès de Noé, deux à deux, un mâle et une femelle, comme Dieu l'avait ordonné."),
+ ("n09","N","Puis l'Éternel ferma la porte sur lui."),
+ ("n10","N","Dieu lui-même les mettait à l'abri, en sécurité."),
+ ("n11","N","Sept jours après, toutes les sources du grand abîme jaillirent, et les écluses des cieux s'ouvrirent."),
+ ("n12","N","La pluie tomba sur la terre quarante jours et quarante nuits. Imagine : jour et nuit, sans s'arrêter !"),
+ ("n13","N","Les eaux crûrent et soulevèrent l'arche, et elle s'éleva au-dessus de la terre."),
+ ("n14","N","Les eaux grossirent de plus en plus, et toutes les hautes montagnes furent couvertes."),
+ ("n15","N","Tout ce qui vivait sur la terre sèche périt. Il ne resta que Noé, et ce qui était avec lui dans l'arche."),
+ ("n16","N","Les eaux furent grosses sur la terre pendant cent cinquante jours : environ cinq mois !"),
+ ("n17","N","Mais Dieu n'avait pas oublié Noé…"),
+ ("n18","N","Pour voir la suite, abonne-toi à la chaîne Le Fil des Alliances !"),
+ ("n19","N","Et toi, te souviens-tu de qui a fermé la porte de l'arche ?"),
+ ("n20","N","Et combien de jours a-t-il plu ?"),
+]
+SUB = {}
