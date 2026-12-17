@@ -1,0 +1,26 @@
+# Épisode 11 — Genèse 8.1-22 (Louis Segond 1910). id, voix (N narrateur | G Voix de Dieu, citations exactes seulement), texte dit
+LINES = [
+ ("n01","N","Un petit oiseau revient au soir… avec une feuille verte dans le bec."),
+ ("n02","N","Que veut dire cette feuille ?"),
+ ("n03","N","Mais Dieu se souvint de Noé et des animaux de l'arche. Il fit passer un vent sur la terre."),
+ ("n04","N","Les sources de l'abîme et les écluses des cieux furent fermées. Peu à peu, les eaux se retirèrent."),
+ ("n05","N","Le dix-septième jour du septième mois, l'arche s'arrêta sur les montagnes d'Ararat."),
+ ("n06","N","Puis les sommets des montagnes apparurent !"),
+ ("n07","N","Quarante jours après, Noé ouvrit la fenêtre. Il lâcha un corbeau, qui partait et revenait."),
+ ("n08","N","Puis il lâcha une colombe, pour voir si les eaux avaient baissé."),
+ ("n09","N","Elle ne trouva aucun endroit où se poser, car il y avait de l'eau partout. Elle revint, et Noé la fit rentrer."),
+ ("n10","N","Sept jours plus tard, il la lâcha de nouveau."),
+ ("n11","N","Le soir, elle revint avec une feuille d'olivier dans son bec ! Noé comprit que les eaux avaient baissé."),
+ ("n12","N","Après sept autres jours, il la lâcha encore. Cette fois, elle ne revint plus."),
+ ("n13","N","Noé ôta la couverture de l'arche, et il regarda : la terre était sèche !"),
+ ("n14","N","Alors Dieu parla à Noé :"),
+ ("g01","G","Sors de l'arche, toi et ta femme, tes fils et les femmes de tes fils avec toi."),
+ ("n15","N","Noé sortit avec sa famille, et tous les animaux sortirent avec lui."),
+ ("n16","N","Noé bâtit un autel à l'Éternel, et il y offrit des holocaustes, des offrandes entièrement brûlées."),
+ ("n17","N","L'Éternel sentit une odeur agréable, et il dit en son cœur :"),
+ ("g02","G","Je ne maudirai plus la terre, à cause de l'homme, parce que les pensées du cœur de l'homme sont mauvaises dès sa jeunesse ; et je ne frapperai plus tout ce qui est vivant, comme je l'ai fait."),
+ ("g03","G","Tant que la terre subsistera, les semailles et la moisson, le froid et la chaleur, l'été et l'hiver, le jour et la nuit ne cesseront point."),
+ ("n18","N","Pour voir la suite, abonne-toi à la chaîne Le Fil des Alliances !"),
+ ("n19","N","Et toi, combien de fois Noé a-t-il lâché la colombe ?"),
+]
+SUB = {}

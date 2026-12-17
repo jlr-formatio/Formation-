@@ -194,9 +194,22 @@ BIRD_COLORS = {   # corps, ventre, ailes, bec
     'soleil':   ('#f6c453', '#fff6dc', '#e39a2d', '#f08a3c'),
     'cardinal': ('#e8604c', '#ffe2d2', '#c2413a', '#f6c453'),
     'olive':    ('#8fbf5a', '#f4f7dc', '#5f9a3c', '#f6c453'),
+    'colombe':  ('#fbf8f1', '#ffffff', '#cfdbea', '#f2a25c'),   # la colombe de Noé (épisode 11)
+    'corbeau':  ('#323654', '#5a6180', '#1e2136', '#4a4b5e'),   # le corbeau de Noé (épisode 11)
 }
 
-def draw_oiseau(ctx, x, y, s, t, col='ciel', facing=1, emotion='joie', ph=0.0, flying=True, blink=True, talk=0.0):
+def _olive_leaf(ctx, x, y, u, t, ph=0.0):
+    """Feuille d'olivier (Genèse 8.11). Fiche : fuseau vert-gris #9CC45E → #6F9A3C, nervure claire #D6E8A8, contour léger ; ~78 px de long à u = 1 ;
+    elle tremble un peu avec le vol. Dessinée dans le repère de l'oiseau (bec en x ≈ 92)."""
+    if u <= 0: return
+    ctx.save(); ctx.translate(x - 10, y + 2); ctx.rotate(-0.55 + 0.12 * math.sin(t * 7 + ph * 5)); ctx.scale(u, u)
+    L, Wd = 78, 17
+    ctx.move_to(0, 0); ctx.curve_to(L * 0.25, -Wd * 1.25, L * 0.72, -Wd * 1.0, L, 0); ctx.curve_to(L * 0.72, Wd * 1.0, L * 0.25, Wd * 1.25, 0, 0); ctx.close_path()
+    ctx.set_source(lg(0, -Wd, 0, Wd, [(0, '#9cc45e', 1), (1, '#6f9a3c', 1)])); ctx.fill_preserve(); _outline(ctx, 2.2)
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_line_width(2.4); ctx.set_source_rgba(*hx('#d6e8a8', 0.9)); ctx.move_to(4, 0); ctx.line_to(L * 0.92, 0); ctx.stroke()
+    ctx.restore()
+
+def draw_oiseau(ctx, x, y, s, t, col='ciel', facing=1, emotion='joie', ph=0.0, flying=True, blink=True, talk=0.0, crest=True, leaf=0.0, beak_k=1.0):
     """Oiseau tout rond (Genèse 1.20-22).
     Fiche : corps-boule (ciel #5FB3E6 / soleil #F6C453 / cardinal #E8604C / olive #8FBF5A), ventre crème,
     ailes plus foncées, huppe de deux plumes, bec doré, deux grands yeux (vue de trois-quarts), sourcil,
@@ -223,7 +236,7 @@ def draw_oiseau(ctx, x, y, s, t, col='ciel', facing=1, emotion='joie', ph=0.0, f
         for lx in (-10, 16):
             ctx.move_to(lx, 60); ctx.line_to(lx, 80); ctx.move_to(lx - 9, 82); ctx.line_to(lx + 9, 82); ctx.stroke()
     # huppe
-    for a, l in ((-0.35, 30), (0.05, 24)):
+    for a, l in (((-0.35, 30), (0.05, 24)) if crest else ()):
         ctx.save(); ctx.translate(8, -62); ctx.rotate(a + math.sin(t * 3 + ph) * 0.08)
         ellipse_path(ctx, 0, -l / 2, 8, l / 2); ctx.set_source_rgba(*hx(wing)); ctx.fill()
         ellipse_path(ctx, 0, -l / 2, 8, l / 2); _outline(ctx, 2)
@@ -243,16 +256,31 @@ def draw_oiseau(ctx, x, y, s, t, col='ciel', facing=1, emotion='joie', ph=0.0, f
     ctx.restore()
     # bec
     o = talk * 6
+    if beak_k != 1.0: ctx.save(); ctx.translate(56, 2); ctx.scale(beak_k, beak_k); ctx.translate(-56, -2)
     ctx.move_to(56, -6); ctx.curve_to(74, -6, 88, 0, 96, 6 - o * 0.2); ctx.curve_to(84, 10, 70, 12, 56, 10); ctx.close_path()
     ctx.set_source_rgba(*hx(beak)); ctx.fill_preserve(); _outline(ctx, 2.2)
     if o > 0.5:
         ctx.move_to(58, 12); ctx.curve_to(70, 14 + o, 84, 14 + o, 92, 12); ctx.close_path(); ctx.set_source_rgba(*hx(beak)); ctx.fill()
+    if beak_k != 1.0: ctx.restore()
+    if leaf > 0: _olive_leaf(ctx, 92 * (1 + 0.3 * (beak_k - 1)), 6, leaf, t, ph)
     # yeux (trois-quarts)
     eye(ctx, 52, -22, 13, t, ph=ph, look=(0.4, 0), emotion=emotion, blink=blink)
     eye(ctx, 24, -22, 20, t, ph=ph, look=(0.4, 0), emotion=emotion, blink=blink)
     brow(ctx, 24, -48, 20, emotion, col=shade(wing, 0.35))
     blush(ctx, 26, 10, 14, 0.55)
     ctx.restore()
+
+def draw_colombe(ctx, x, y, s, t, facing=1, emotion='joie', ph=0.0, flying=True, blink=True, talk=0.0, leaf=0.0):
+    """La colombe de Noé (Genèse 8.8-12). Fiche : corps-boule blanc crème #FBF8F1, ventre blanc #FFFFFF, ailes gris-bleu clair #CFDBEA,
+    bec orangé #F2A25C, pas de huppe, deux grands yeux brillants, joues rosées ; feuille d'olivier verte dans le bec quand leaf > 0 (0..1).
+    Même gabarit que draw_oiseau (~190*s px)."""
+    draw_oiseau(ctx, x, y, s, t, col='colombe', facing=facing, emotion=emotion, ph=ph, flying=flying, blink=blink, talk=talk, crest=False, leaf=leaf)
+
+def draw_corbeau(ctx, x, y, s, t, facing=1, emotion='calme', ph=0.0, flying=True, blink=True, talk=0.0):
+    """Le corbeau de Noé (Genèse 8.7), rond et attachant, jamais menaçant. Fiche : corps-boule bleu nuit #323654, ventre ardoise #5A6180,
+    ailes bleu-noir #1E2136, gros bec gris foncé #4A4B5E (1,3 × plus long), pas de huppe, deux grands yeux brillants.
+    Même gabarit que draw_oiseau (~190*s px)."""
+    draw_oiseau(ctx, x, y, s, t, col='corbeau', facing=facing, emotion=emotion, ph=ph, flying=flying, blink=blink, talk=talk, crest=False, beak_k=1.3)
 
 # ================================================================ jour 6 : animaux terrestres (épisode 3)
 def _leg(ctx, x, y0, y1, w, col, swing=0.0, hoof=None):
