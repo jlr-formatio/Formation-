@@ -1,0 +1,15 @@
+# Épisode 13 — Genèse 11.1-9
+
+**Titre :** La tour de Babel : pourquoi les hommes ont été dispersés #Bible #Genèse
+(choisi avec vidIQ, score 81/100 ; titre de travail : « La tour de Babel ». Écartés : « La confusion des langues : le mystère de Babel » (81, le mot « mystère » n'est pas dans le passage), « Quand Dieu a arrêté le projet de Babel » (77, score plus bas et même tournure « Quand… » que l'épisode 10), « Le jour où le langage a été confondu : Babel » (76, le texte ne parle d'aucun « jour »), « Babel : l'orgueil démesuré des hommes » (76, l'« orgueil » est un mobile que le texte n'énonce pas : il dit seulement ce qu'ils veulent, se faire un nom et ne pas être dispersés).)
+
+**Description :** Les hommes, qui n'ont qu'une seule langue, veulent bâtir une ville et une tour dont le sommet touche au ciel, pour se faire un nom et ne pas être dispersés. L'Éternel descend, confond leur langage et les disperse sur toute la terre : la ville est appelée Babel. D'après Genèse 11.1-9 (Louis Segond 1910).
+
+**Hashtags :** #Bible #Genèse #Babel
+
+**Paramètre :** « Non, elle n'est pas conçue pour les enfants ».
+
+**Vidéo associée :** aucune (la chaîne n'a pas d'épisode long sur Babel ; les épisodes longs sont Caïn et Abel, Noé, Abraham, Isaac, Jacob, Joseph et Moïse). Prochain Short : « Abram, pars ! » (Genèse 12).
+
+Mots hébreux (notes) : בָּבֶל (Babel, 11.9), בָּלַל (balal, « confondre, mélanger » : נָבְלָה, « confondons », 11.7 ; בָּלַל, « il confondit », 11.9 — le texte joue sur ce mot et sur le nom de Babel), שָׂפָה (« lèvre, langue, langage » : שָׂפָה אֶחָת, « une seule langue », 11.1 ; שְׂפָתָם, « leur langage », 11.7), דְּבָרִים אֲחָדִים (« les mêmes mots », 11.1), שִׁנְעָר (Schinear, 11.2), לְבֵנָה (brique, 11.3), חֵמָר (bitume, 11.3), מִגְדָּל (tour, 11.4), עִיר (ville, 11.4), רֹאשׁוֹ בַשָּׁמַיִם (« son sommet dans les cieux », 11.4), שֵׁם (« nom », 11.4), פּוּץ (« disperser » : נָפוּץ, « nous soyons dispersés », 11.4 ; וַיָּפֶץ, « il dispersa », 11.8), וַיֵּרֶד יְהוָה (« l'Éternel descendit », 11.5), בְּנֵי הָאָדָם (« les fils des hommes », 11.5), יָזְמוּ (« ils ont projeté », 11.6).
+Choix de fidélité : les paroles des hommes (11.3-4) et celles de l'Éternel (11.6-7) sont reprises mot pour mot ; les hommes n'entendent pas l'Éternel (le texte ne dit pas qu'il leur parle). Aucun mobile n'est ajouté (ni « orgueil », ni « défi ») : le récit dit seulement ce qu'ils veulent — une ville, une tour dont le sommet touche au ciel, un nom, et ne pas être dispersés. Dieu n'est jamais représenté (lumière dorée et voix seulement). Aucun miracle ajouté ; la tour n'est pas détruite : elle reste inachevée, car « ils cessèrent de bâtir la ville » (11.8). La phrase « Confondre, ici, veut dire : mélanger » est une explication du narrateur (le verbe hébreu בָּלַל) ; « le bitume, une matière collante » aussi. Aucun texte dans les dessins : les « mêmes mots » sont montrés par des pictogrammes identiques (soleil, maison, arbre, goutte), les langues confondues par des pictogrammes tous différents. La tour est représentée comme une tour à degrés, image usuelle de Babel. Fin ouverte : une question au spectateur, sans réponse ajoutée au texte.
