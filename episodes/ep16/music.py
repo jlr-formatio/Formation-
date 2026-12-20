@@ -1,0 +1,82 @@
+"""Épisode 16 — musique et bruitages (calés sur les plans de shots.py)."""
+from audio_lib import *
+
+def whoosh(d=1.2, lo=500, hi=3000):
+    return noise(d, lo, hi) * swell(int(d * SR), 0.5)
+
+def wind(d=4.0):
+    return noise(d, 200, 1400) * swell(int(d * SR), 0.5)
+
+def steps(rng, d=4.0, rate=2.6):
+    out = np.zeros(int(d * SR), np.float32); n = int(d * rate)
+    for k in range(n):
+        c = noise(0.08, 300, 2400) * np.exp(-tvec(0.08) * 50) * (0.6 + 0.4 * rng.rand())
+        i = int((k + 0.2 * rng.rand()) / rate * SR)
+        if i + len(c) < len(out): out[i:i + len(c)] += c
+    return out
+
+def crackle(rng, d=3.0):
+    out = np.zeros(int(d * SR), np.float32)
+    for _ in range(int(d * 30)):
+        c = noise(0.03, 1200, 7000) * np.exp(-tvec(0.03) * 140) * (0.3 + 0.7 * rng.rand()); i = int(rng.rand() * (len(out) - len(c))); out[i:i + len(c)] += c
+    return (out * swell(len(out), 0.3)).astype(np.float32)
+
+def thud(d=0.5, f=95):
+    t = tvec(d); return (np.sin(2 * np.pi * f * t) * np.exp(-t * 14) + noise(d, 60, 300) * np.exp(-t * 25) * 0.5).astype(np.float32)
+
+def baa(d=0.5):
+    t = tvec(d); f = 320 + 30 * np.sin(2 * np.pi * 18 * t)
+    return (np.sin(2 * np.pi * np.cumsum(f) / SR) * (0.6 + 0.4 * np.sin(2 * np.pi * 22 * t)) * swell(len(t), 0.25) * 0.5).astype(np.float32)
+
+GOD_PAD = ['F3', 'A3', 'C4', 'F4', 'A4', 'C5']
+PENTA = ['C6', 'D6', 'E6', 'G6', 'A6', 'C7', 'D7']
+
+def cues(A):
+    TL = A.TL; M = TL.M; P = TL.place; S = TL.SPEECH
+    rng = np.random.RandomState(16)
+    at = lambda i, fr: P[i] + fr * S[i]
+    # ---------- P01 accroche : la chaleur, les visiteurs
+    A.m(0, pad([hz(n) for n in ['F3', 'C4', 'F4', 'A4']], M['TITLE'] + 0.6, a=1.2, r=1.0, bright=0.4), 0, 0.2)
+    A.x(0.2, wind(6.0), 0, 0.04); A.x(0.3, steps(rng, 4.0, 2.2), -0.4, 0.05)
+    for k, nn in enumerate(['C6', 'E6', 'G6']): A.m(at('n01', 0.7) + 0.12 * k, celesta(hz(nn), 1.2), 0.4, 0.08)
+    for k, nn in enumerate(['A5', 'C6', 'F6']): A.m(P['n02'] + 0.1 + k * 0.14, celesta(hz(nn), 1.4), 0.0, 0.10)
+    A.jingle(M['TITLE'] + 0.15); A.jingle(M['ENDCARD'] + 0.2)
+    # ---------- harpe tout au long du récit
+    A.harp_bed(M['P02'] - 0.2, M['P10'], gain=0.09)
+    A.harp_bed(M['P12'], M['ENDCARD'] - 0.3, gain=0.08, step=0.5)
+    # ---------- P02 les nouveaux noms
+    for fr in (0.05, 0.42):
+        A.x(at('n03', fr), whoosh(1.0, 600, 4000), 0, 0.06)
+        for k, nn in enumerate(['F5', 'A5', 'C6']): A.m(at('n03', fr) + 0.12 * k, bell(hz(nn), 2.0), 0, 0.08)
+    # ---------- P04 les trois hommes apparaissent
+    for k in range(3): A.x(at('n05', 0.55) + 0.18 * k, pop(420, 1000, 0.2), -0.6 + 0.3 * k, 0.08)
+    # ---------- P05 il court ; l'eau
+    A.x(M['P05'] + 0.3, steps(rng, 2.5, 4.0), 0, 0.06)
+    A.x(at('n06', 0.58), noise(1.2, 600, 4000) * swell(int(1.2 * SR), 0.4), -0.2, 0.05)
+    # ---------- P06 la farine, la pâte
+    for k in range(10): A.x(at('n07', 0.62) + 0.14 * k, noise(0.12, 200, 1200) * swell(int(0.12 * SR), 0.4), 0.3, 0.05)
+    # ---------- P07 le repas
+    for k in range(5): A.x(at('n08', 0.05) + 0.4 * k, pop(500 + 60 * k, 1200, 0.15), -0.5 + 0.2 * k, 0.07)
+    # ---------- P08 la promesse d'un fils
+    A.m(at('n10', 0.62), pad([hz(n) for n in ['F3', 'A3', 'C4', 'F4', 'A4']], 3.5, a=0.5, r=2.0, bright=0.5), 0, 0.22)
+    for k, nn in enumerate(['F5', 'A5', 'C6', 'F6']): A.m(at('n10', 0.62) + 0.14 * k, bell(hz(nn), 2.4), -0.3 + 0.2 * k, 0.09)
+    # ---------- P09 le rire de Sara
+    for k in range(8): A.m(at('n12', 0.0) + 0.18 * k, celesta(hz(['G6', 'E6', 'G6', 'E6', 'C6', 'E6', 'G6', 'C7'][k]), 0.6), 0.3, 0.06)
+    # ---------- Voix de Dieu
+    for g in ('g01', 'g02'):
+        A.m(P[g] - 0.2, pad([hz(n) for n in GOD_PAD], S[g] + 2.0, a=1.2, r=2.2, bright=0.35, vib=1), 0, 0.30)
+        for k, nn in enumerate(['F5', 'A5', 'C6']): A.m(P[g] + 0.15 + k * 0.12, bell(hz(nn), 2.5), 0.2, 0.08)
+    A.x(P['n13'] - 0.2, whoosh(2.0, 400, 3500), 0, 0.06)
+    # ---------- P11 « Je n'ai pas ri » ; puis le sourire
+    A.m(P['n14'], pad([hz(n) for n in ['D3', 'F3', 'A3', 'D4']], S['n14'] + 0.5, a=0.6, r=1.5, bright=0.25), 0, 0.16)
+    for k in range(6): A.m(P['g02'] + S['g02'] + 0.4 + 0.18 * k, celesta(hz(['C6', 'E6', 'G6', 'E6', 'G6', 'C7'][k]), 0.7), 0.3, 0.06)
+    # ---------- P12 le quiz
+    A.x(at('n15', 0.25), pop(500, 1300), 0, 0.09)
+    for k, nn in enumerate(['C6', 'E6', 'G6']): A.m(at('n15', 0.6) + 0.1 * k, bell(hz(nn), 1.8), 0.1, 0.09)
+    A.x(at('n15', 0.78), pop(700, 1600), 0.6, 0.08)
+    # ---------- P13 le soir à Mamré
+    A.x(M['P13'], crackle(rng, 9.0), 0.1, 0.04)
+    A.m(M['P13'], pad([hz(n) for n in ['F3', 'C4', 'F4', 'A4']], 9.0, a=2.0, r=2.0, bright=0.25), 0, 0.14)
+    ans = M['answer']
+    A.refrains()
+    for k, nn in enumerate(['F5', 'A5', 'C6', 'D6', 'F6']): A.m(ans + 0.35 * k, bell(hz(nn), 3.0), -0.6 + 0.3 * k, 0.10)

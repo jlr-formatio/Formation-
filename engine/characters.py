@@ -846,3 +846,24 @@ def draw_arche(ctx, x, y, s, t, build=1.0, pitch=1.0, door=1.0, window=1.0):
         ctx.set_source_rgba(*hx('#8a5a30', door)); ctx.fill_preserve(); _outline(ctx, 2.5)
     ctx.restore()
     ctx.restore()
+
+# ================================================================ Abram, Saraï et Lot (épisodes 14 et suivants)
+def draw_abram(ctx, x, y, s, t, facing=1, emotion='calme', ph=0.0, pose='down', look=(0.3, 0.0), lid=1.0, blink=True, tilt=0.0, talk=0.0):
+    """Abram (Abraham), « âgé de soixante-quinze ans » quand il quitte Charan (Genèse 12.4). Plans taille.
+    Fiche : peau #A86B45, cheveux poivre et sel (#9A948A → #5E5850), longue barbe grise (#D8D4CC → #A8A298),
+    grands yeux bruns, tunique de tissu rouge garance (#A8483A → #823428, col #E8D8B0), ceinture de corde ; souvent avec son bâton."""
+    _human(ctx, x, y, s, t, facing, emotion, ph, pose, look, lid, blink, talk, '#a86b45', ('#9a948a', '#5e5850'),
+           ('#a8483a', '#823428', '#e8d8b0', '#a8483a', '#a8483a'), False, tilt, 'tissu', 'court', ('#d8d4cc', '#a8a298'))
+
+def draw_sarai(ctx, x, y, s, t, facing=1, emotion='joie', ph=0.0, pose='down', look=(0.3, 0.0), lid=1.0, blink=True, tilt=0.0, talk=0.0):
+    """Saraï (Sara), femme d'Abram (Genèse 12.5). Plans taille.
+    Fiche : peau #C68A5E, longs cheveux brun sombre striés d'argent (#7A6A60 → #3A2A22), fleur dans les cheveux,
+    tunique de tissu bleu sarcelle (#3F8A8A → #2A6A6A, col #F2E0C0)."""
+    _human(ctx, x, y, s, t, facing, emotion, ph, pose, look, lid, blink, talk, '#c68a5e', ('#7a6a60', '#3a2a22'),
+           ('#3f8a8a', '#2a6a6a', '#f2e0c0', '#3f8a8a', '#3f8a8a'), True, tilt, 'tissu')
+
+def draw_lot(ctx, x, y, s, t, facing=1, emotion='joie', ph=0.0, pose='down', look=(0.3, 0.0), lid=1.0, blink=True, tilt=0.0, talk=0.0):
+    """Lot, « fils du frère » d'Abram (Genèse 12.5), plus jeune. Plans taille.
+    Fiche : peau #8D5A3B, cheveux bouclés noirs (#2A1A12 → #140C08), courte barbe noire, tunique de tissu sable (#C9A24A → #A07A2A, col #6A4A2A)."""
+    _human(ctx, x, y, s, t, facing, emotion, ph, pose, look, lid, blink, talk, '#8d5a3b', ('#2a1a12', '#140c08'),
+           ('#c9a24a', '#a07a2a', '#6a4a2a', '#c9a24a', '#c9a24a'), False, tilt, 'tissu', 'boucles', ('#2a1a12', '#140c08'))
