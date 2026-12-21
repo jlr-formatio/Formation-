@@ -585,6 +585,24 @@ def _cloth_tunic(ctx, t, cols):
     ctx.set_line_width(9); ctx.set_source_rgba(*hx('#d9b878')); ctx.move_to(-140, 400); ctx.curve_to(-50, 420, 50, 420, 140, 400); ctx.stroke()
     ctx.set_line_width(5); ctx.move_to(50, 414); ctx.line_to(58, 470); ctx.move_to(64, 412); ctx.line_to(76, 466); ctx.stroke()
 
+COAT_COLORS = ('#d9433a', '#f08a24', '#f6c43a', '#4aa85a', '#3f8ad6', '#7a5ac0')
+
+def _coat_tunic(ctx, t, cols):
+    """« Une tunique de plusieurs couleurs » (Genèse 37.3) : bandes verticales vives, col et ceinture clairs."""
+    def path():
+        ctx.move_to(-58, 112); ctx.curve_to(-20, 140, 20, 140, 58, 112)
+        ctx.curve_to(110, 118, 150, 140, 156, 190); ctx.curve_to(150, 300, 136, 420, 130, 560)
+        ctx.line_to(-130, 560); ctx.curve_to(-136, 420, -150, 300, -156, 190); ctx.curve_to(-150, 140, -110, 118, -58, 112); ctx.close_path()
+    ctx.save(); path(); ctx.clip()
+    for i in range(12):
+        xx = -168 + i * 28
+        ctx.set_source_rgba(*hx(COAT_COLORS[i % 6])); ctx.move_to(xx, 100); ctx.line_to(xx + 29, 100); ctx.line_to(xx + 29 - (i - 5.5) * -3, 570); ctx.line_to(xx - (i - 5.5) * -3, 570); ctx.close_path(); ctx.fill()
+    ctx.set_source_rgba(0, 0, 0, 0.12); ctx.rectangle(70, 100, 110, 470); ctx.fill()
+    ctx.restore()
+    path(); _outline(ctx, 3.5)
+    ctx.set_line_width(13); ctx.set_source_rgba(*hx('#fff0c8')); ctx.move_to(-42, 118); ctx.line_to(0, 182); ctx.line_to(42, 118); ctx.stroke()
+    ctx.set_line_width(14); ctx.set_source_rgba(*hx('#fff0c8')); ctx.move_to(-142, 400); ctx.curve_to(-50, 420, 50, 420, 142, 400); ctx.stroke()
+
 def _face(ctx, t, skin, turn, emotion, ph, look, lid, blink, talk, beard=None):
     fx = 24 * turn
     ctx.set_source(rg(-20 + fx, -30, 10, 120, [(0, shade(skin, -0.12), 1), (1, shade(skin, 0.06), 1)]))
@@ -593,7 +611,13 @@ def _face(ctx, t, skin, turn, emotion, ph, look, lid, blink, talk, beard=None):
     eye(ctx, fx - 36 - 4 * turn, 12, 25 * (1 - 0.08 * turn), t, ph=ph, look=look, emotion=emotion, blink=blink, iris=HUMAN_IRIS, lid=lid)
     eye(ctx, fx + 36 - 4 * turn, 12, 25 * (1 + 0.04 * turn), t, ph=ph, look=look, emotion=emotion, blink=blink, iris=HUMAN_IRIS, lid=lid)
     blush(ctx, fx - 60, 52, 17, 0.45); blush(ctx, fx + 58, 52, 17, 0.45)
-    if beard:   # barbe blanche (Noé) : du bas des joues au menton, moustache
+    if beard and len(beard) > 2:   # barbe courte (suit la mâchoire), moustache fine
+        ctx.move_to(-86, 34); ctx.curve_to(-80, 92, -40, 118, fx, 122); ctx.curve_to(40, 118, 80, 92, 86, 34)
+        ctx.curve_to(66, 72, 36, 92, fx + 2, 90); ctx.curve_to(-36, 92, -66, 72, -86, 34); ctx.close_path()
+        ctx.set_source(lg(0, 34, 0, 122, [(0, beard[0], 1), (1, beard[1], 1)])); ctx.fill_preserve(); _outline(ctx, 2)
+        for sd in (-1, 1):
+            ellipse_path(ctx, fx * 1.4 + sd * 15, 61, 17, 6, sd * 0.25); ctx.set_source_rgba(*hx(beard[0])); ctx.fill()
+    elif beard:   # barbe blanche (Noé) : du bas des joues au menton, moustache
         ctx.move_to(-88, 20); ctx.curve_to(-86, 90, -50, 150, fx, 168); ctx.curve_to(50, 150, 86, 90, 88, 20)
         ctx.curve_to(70, 60, 40, 84, fx + 2, 86); ctx.curve_to(-40, 84, -70, 60, -88, 20); ctx.close_path()
         ctx.set_source(lg(0, 20, 0, 168, [(0, beard[0], 1), (1, beard[1], 1)])); ctx.fill_preserve(); _outline(ctx, 2)
@@ -619,12 +643,13 @@ def _human(ctx, x, y, s, t, facing, emotion, ph, pose, look, lid, blink, talk, s
     leather = ('#c9925a', '#9a6a3c', '#7a4f2a', '#f2dcb8', '#efe2c8') if female else ('#a8784a', '#7a5232', '#5e3c22', '#e8cfa8', '#e6d6bc')
     if outfit == 'peau': _skin_tunic(ctx, t, leather, female)
     elif outfit == 'tissu': _cloth_tunic(ctx, t, tunic)
+    elif outfit == 'couleurs': _coat_tunic(ctx, t, tunic)
     else: _leaf_tunic(ctx, t, tunic, flowers=female, ph=ph)
     w = 46 if not female else 40
     _arm(ctx, -136, 178, la1, la2, 150, 138, w, skin)
     _arm(ctx, 136, 178, ra1, ra2, 150, 138, w, skin)
     for sd in (-1, 1):   # épaulettes de feuilles, ou manches courtes de cuir
-        if outfit == 'tissu':
+        if outfit in ('tissu', 'couleurs'):
             ellipse_path(ctx, sd * 140, 192, 34, 40, sd * 0.3); ctx.set_source_rgba(*hx(tunic[0])); ctx.fill_preserve(); _outline(ctx, 2.5)
         elif outfit == 'peau':
             ellipse_path(ctx, sd * 140, 192, 34, 40, sd * 0.3); ctx.set_source_rgba(*hx(leather[1])); ctx.fill_preserve(); _outline(ctx, 2.5)
@@ -867,3 +892,267 @@ def draw_lot(ctx, x, y, s, t, facing=1, emotion='joie', ph=0.0, pose='down', loo
     Fiche : peau #8D5A3B, cheveux bouclés noirs (#2A1A12 → #140C08), courte barbe noire, tunique de tissu sable (#C9A24A → #A07A2A, col #6A4A2A)."""
     _human(ctx, x, y, s, t, facing, emotion, ph, pose, look, lid, blink, talk, '#8d5a3b', ('#2a1a12', '#140c08'),
            ('#c9a24a', '#a07a2a', '#6a4a2a', '#c9a24a', '#c9a24a'), False, tilt, 'tissu', 'boucles', ('#2a1a12', '#140c08'))
+
+# ================================================================ Isaac, Rebecca, leurs fils (épisodes 17 et suivants)
+def _man(ctx, x, y, s, t, skin, hair, tun, facing, emotion, ph, pose, look, lid, blink, talk, tilt, style='court', beard=None, outfit='tissu'):
+    _human(ctx, x, y, s, t, facing, emotion, ph, pose, look, lid, blink, talk, skin, hair, (tun[0], tun[1], tun[2], tun[0], tun[0]), False, tilt, outfit, style, beard)
+
+def draw_isaac(ctx, x, y, s, t, age='jeune', facing=1, emotion='joie', ph=0.0, pose='down', look=(0.3, 0.0), lid=None, blink=True, tilt=0.0, talk=0.0):
+    """Isaac, fils d'Abraham et de Sara (Genèse 21.3). Plans taille.
+    Fiche : peau #C68A5E, tunique bleu ciel (#5F8AD6 → #3E5E9E, col #F2E0C0), ceinture de corde.
+    age : 'jeune' (le jeune homme de Genèse 22 : cheveux bouclés brun foncé #4A3022 → #2A1A12, sans barbe),
+    'adulte' (Genèse 24 : même chevelure, courte barbe brune), 'vieux' (Genèse 27-28 : cheveux et longue barbe
+    blancs ; yeux fermés car « il ne voyait plus », Genèse 27.1)."""
+    hair = ('#f0eee8', '#cfcac0') if age == 'vieux' else ('#4a3022', '#2a1a12')
+    beard = {'jeune': None, 'adulte': ('#4a3022', '#2a1a12', 'court'), 'vieux': ('#f6f4ee', '#d6d2c8')}[age]
+    if lid is None: lid = 0.0 if age == 'vieux' else 1.0
+    if age == 'vieux': blink = False
+    _man(ctx, x, y, s, t, '#c68a5e', hair, ('#5f8ad6', '#3e5e9e', '#f2e0c0'), facing, emotion, ph, pose, look, lid, blink, talk, tilt,
+         'boucles' if age != 'vieux' else 'court', beard)
+
+def draw_voile(ctx, x, y, s, u=1.0, col='#f6e8d0'):
+    """Voile posé sur la tête (même repère que les personnages : (x, y) = centre de la tête). u : il descend (0..1)."""
+    if u <= 0: return
+    ctx.save(); ctx.translate(x, y - (1 - ease(u)) * 150 * s); ctx.scale(s, s)
+    def path():
+        ctx.move_to(-104, 40); ctx.curve_to(-132, -90, -60, -142, 4, -140); ctx.curve_to(74, -142, 134, -92, 106, 40)
+        ctx.curve_to(150, 130, 160, 220, 148, 290); ctx.curve_to(112, 290, 96, 240, 94, 180); ctx.curve_to(96, 60, 92, -20, 76, -46)
+        ctx.curve_to(40, -82, -40, -82, -74, -46); ctx.curve_to(-92, -20, -96, 60, -92, 180); ctx.curve_to(-96, 240, -112, 290, -148, 290)
+        ctx.curve_to(-160, 220, -150, 130, -104, 40); ctx.close_path()
+    path(); ctx.set_source_rgba(*hx(col, 0.93 * clamp(u * 2))); ctx.fill_preserve(); _outline(ctx, 2.5)
+    ctx.set_line_width(9); ctx.set_source_rgba(*hx('#c9a24a', clamp(u * 2))); ctx.move_to(-78, -52); ctx.curve_to(-40, -92, 40, -92, 80, -52); ctx.stroke()
+    ctx.restore()
+
+def draw_rebecca(ctx, x, y, s, t, age='jeune', facing=1, emotion='joie', ph=0.0, pose='down', look=(0.3, 0.0), lid=1.0, blink=True, tilt=0.0, talk=0.0, voile=0.0):
+    """Rebecca, femme d'Isaac (Genèse 24). Plans taille.
+    Fiche : peau #A86B45, longs cheveux noirs (#2E1C14 → #160C08 ; striés de gris quand elle est mère, age='mere'),
+    fleur dans les cheveux, tunique de tissu safran (#E8913A → #B86A24, col #FFF0D0). voile (0..1) : voile clair (24.65)."""
+    hair = ('#2e1c14', '#160c08') if age == 'jeune' else ('#6a5a52', '#2e221c')
+    _human(ctx, x, y, s, t, facing, emotion, ph, pose, look, lid, blink, talk, '#a86b45', hair,
+           ('#e8913a', '#b86a24', '#fff0d0', '#e8913a', '#e8913a'), True, tilt, 'tissu')
+    if voile > 0:
+        draw_voile(ctx, x, y + math.sin(t * 1.6 + ph) * 3 * s, s, voile)
+
+def draw_serviteur(ctx, x, y, s, t, facing=1, emotion='calme', ph=0.0, pose='down', look=(0.3, 0.0), lid=1.0, blink=True, tilt=0.0, talk=0.0):
+    """Le serviteur d'Abraham, « le plus ancien de sa maison, l'intendant de tous ses biens » (Genèse 24.2 ; le chapitre ne le nomme pas).
+    Fiche : peau #8D5A3B, cheveux courts gris (#8A847A → #55504A) avec bandeau, courte barbe grise,
+    tunique brun olive (#8A7442 → #64522C, col #E8D8B0)."""
+    _man(ctx, x, y, s, t, '#8d5a3b', ('#8a847a', '#55504a'), ('#8a7442', '#64522c', '#e8d8b0'), facing, emotion, ph, pose, look, lid, blink, talk, tilt,
+         'bandeau', ('#c9c4bc', '#9a948a', 'court'))
+
+def _fur(ctx, x, y, rx, ry, seed=2, col=('#8a6a4a', '#b8946a')):
+    """Touffe de poil de chèvre (Genèse 27.16)."""
+    v = seeded(36, seed)
+    ellipse_path(ctx, x, y, rx, ry); ctx.set_source_rgba(*hx(col[0])); ctx.fill()
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_line_width(4)
+    for i in range(18):
+        a, b = v[i * 2], v[i * 2 + 1]; px = x + (a - 0.5) * 1.8 * rx; py = y + (b - 0.5) * 1.8 * ry
+        ctx.set_source_rgba(*hx(col[i % 2])); ctx.move_to(px, py); ctx.line_to(px + (a - 0.5) * 16, py + 12); ctx.stroke()
+
+def hand_pos(sx, a1, a2):
+    """Position locale d'une main d'un personnage (sx = -136 ou +136 : épaule)."""
+    ex, ey = sx + math.sin(a1) * 150, 178 + math.cos(a1) * 150
+    return ex + math.sin(a1 + a2) * 138, ey + math.cos(a1 + a2) * 138
+
+def draw_esau(ctx, x, y, s, t, facing=1, emotion='joie', ph=0.0, pose='down', look=(0.3, 0.0), lid=1.0, blink=True, tilt=0.0, talk=0.0):
+    """Ésaü, fils aîné d'Isaac : « entièrement roux », « velu », « habile chasseur, un homme des champs » (Genèse 25.25-27 ; 27.11).
+    Fiche : peau #C68A5E, cheveux bouclés et barbe courte roux (#C8602A → #8A3A18), bras velus (poils roux),
+    tunique vert forêt (#6A7A3A → #4A5A24, col #D9C9A0)."""
+    _man(ctx, x, y, s, t, '#c68a5e', ('#c8602a', '#8a3a18'), ('#6a7a3a', '#4a5a24', '#d9c9a0'), facing, emotion, ph, pose, look, lid, blink, talk, tilt,
+         'boucles', ('#c8602a', '#8a3a18', 'court'))
+    ctx.save(); ctx.translate(x, y + math.sin(t * 1.6 + ph) * 3 * s); ctx.scale(facing * s, s)
+    p = _pose(pose); ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_line_width(4); ctx.set_source_rgba(*hx('#a84a1c', 0.95))
+    for sx, a1, a2 in ((-136, p[0], p[1]), (136, p[2], p[3])):
+        ex, ey = sx + math.sin(a1) * 150, 178 + math.cos(a1) * 150; hx_, hy_ = hand_pos(sx, a1, a2)
+        for i in range(9):
+            u = 0.12 + 0.092 * i; px, py = lerp(ex, hx_, u), lerp(ey, hy_, u)
+            d = 24 if i % 2 else -24
+            ctx.move_to(px + d * 0.55, py); ctx.line_to(px + d * 1.15, py - 12); ctx.stroke()
+    ctx.restore()
+
+def draw_jacob(ctx, x, y, s, t, age='jeune', facing=1, emotion='joie', ph=0.0, pose='down', look=(0.3, 0.0), lid=1.0, blink=True, tilt=0.0, talk=0.0, poil=0.0):
+    """Jacob, frère jumeau d'Ésaü, « homme tranquille, qui restait sous les tentes » (Genèse 25.27). Plans taille.
+    Fiche : peau #C68A5E, cheveux lisses brun noir (#3A2418 → #1E120C), tunique violet indigo (#7A62B0 → #54408A, col #F2E0C0).
+    age : 'jeune' (sans barbe), 'adulte' (courte barbe brune), 'vieux' (cheveux et longue barbe gris blanc, Genèse 37).
+    poil (0..1) : peaux de chevreaux sur les mains et le cou (Genèse 27.16)."""
+    hair = ('#d8d4cc', '#a8a298') if age == 'vieux' else ('#3a2418', '#1e120c')
+    beard = {'jeune': None, 'adulte': ('#3a2418', '#1e120c', 'court'), 'vieux': ('#eeece6', '#c8c2b6')}[age]
+    _man(ctx, x, y, s, t, '#c68a5e', hair, ('#7a62b0', '#54408a', '#f2e0c0'), facing, emotion, ph, pose, look, lid, blink, talk, tilt, 'court', beard)
+    if poil > 0:
+        ctx.save(); ctx.translate(x, y + math.sin(t * 1.6 + ph) * 3 * s); ctx.scale(facing * s, s)
+        p = _pose(pose); ctx.push_group()
+        for k, (sx, a1, a2) in enumerate(((-136, p[0], p[1]), (136, p[2], p[3]))):
+            hx_, hy_ = hand_pos(sx, a1, a2); _fur(ctx, hx_, hy_, 40, 34, seed=3 + k)
+        _fur(ctx, 0, 112, 46, 24, seed=7)
+        ctx.pop_group_to_source(); ctx.paint_with_alpha(clamp(poil))
+        ctx.restore()
+
+def draw_joseph(ctx, x, y, s, t, facing=1, emotion='joie', ph=0.0, pose='down', look=(0.3, 0.0), lid=1.0, blink=True, tilt=0.0, talk=0.0, tunique=True):
+    """Joseph, fils de Jacob (Israël), « âgé de dix-sept ans » (Genèse 37.2). Plans taille.
+    Fiche : peau #C68A5E, cheveux bouclés brun (#5A3A22 → #2E1C10), sans barbe, grands yeux bruns,
+    « tunique de plusieurs couleurs » (rouge, orange, jaune, vert, bleu, violet, col crème) ;
+    tunique=False : simple vêtement de dessous en lin écru (après 37.23)."""
+    _man(ctx, x, y, s, t, '#c68a5e', ('#5a3a22', '#2e1c10'), ('#e6d8bc', '#c4b292', '#a8967a'), facing, emotion, ph, pose, look, lid, blink, talk, tilt,
+         'boucles', None, 'couleurs' if tunique else 'tissu')
+
+FRERES = [   # peau, cheveux, tunique (clair, sombre, col), coiffure, barbe courte
+    ('#a86b45', ('#3a2418', '#1e120c'), ('#a86a3a', '#7a4a24', '#e8d8b0'), 'court', True),
+    ('#8d5a3b', ('#2a1a12', '#140c08'), ('#7a8a4a', '#566428', '#d9c9a0'), 'bandeau', True),
+    ('#c68a5e', ('#5a3a28', '#3a2418'), ('#b05a4a', '#86382c', '#f2e0c0'), 'boucles', True),
+    ('#a86b45', ('#4a3022', '#2a1a12'), ('#5a7a8a', '#3a5666', '#e8d8b0'), 'court', False),
+    ('#c68a5e', ('#2a1a12', '#140c08'), ('#c9a24a', '#9a7a2a', '#6a4a2a'), 'boucles', False),
+    ('#8d5a3b', ('#3a2418', '#1e120c'), ('#8a5a7a', '#66385a', '#f2e0c0'), 'bandeau', False),
+]
+
+def draw_frere(ctx, k, x, y, s, t, facing=1, emotion='calme', ph=0.0, pose='down', look=(0.3, 0.0), lid=1.0, blink=True, tilt=0.0, talk=0.0):
+    """Les frères de Joseph (Genèse 37) : k = 0..5, tuniques de couleurs terre (brun, olive, brique, bleu gris, sable, prune)."""
+    skin, hair, tun, style, barbe = FRERES[k % len(FRERES)]
+    _man(ctx, x, y, s, t, skin, hair, tun, facing, emotion, ph, pose, look, lid, blink, talk, tilt, style, (hair[0], hair[1], 'court') if barbe else None)
+
+# ---------------------------------------------------------------- accessoires : chameau, cruche, arc
+def draw_cruche(ctx, x, y, s, ang=0.0, eau=0.0, t=0.0):
+    """Cruche de terre cuite ; eau (0..1) : filet d'eau qui coule par le col (ang penche la cruche)."""
+    ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.scale(s, s)
+    ctx.move_to(-22, -62); ctx.curve_to(-26, -44, -62, -30, -62, 14); ctx.curve_to(-62, 58, -30, 72, 0, 72); ctx.curve_to(30, 72, 62, 58, 62, 14)
+    ctx.curve_to(62, -30, 26, -44, 22, -62); ctx.close_path()
+    ctx.set_source(lg(-60, -60, 60, 70, [(0, '#d8884a', 1), (1, '#9a5228', 1)])); ctx.fill_preserve(); _outline(ctx, 3.5)
+    ctx.set_line_width(9); ctx.set_source_rgba(*hx('#a85c30')); ctx.move_to(22, -52); ctx.curve_to(66, -60, 76, -14, 52, -8); ctx.stroke()
+    ellipse_path(ctx, 0, -64, 28, 9); ctx.set_source_rgba(*hx('#7a3c1c')); ctx.fill_preserve(); _outline(ctx, 3)
+    ctx.set_line_width(6); ctx.set_source_rgba(*hx('#f2c890', 0.8)); ctx.move_to(-56, 4); ctx.curve_to(-20, 16, 20, 16, 56, 4); ctx.stroke()
+    ctx.restore()
+    if eau > 0:
+        mx, my = x + math.sin(ang) * 64 * s, y - math.cos(ang) * 64 * s
+        ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        for w_, al, col in ((16, 0.55, '#7fd0e0'), (6, 0.9, '#e8fbff')):
+            ctx.set_line_width(w_ * s); ctx.set_source_rgba(*hx(col, al * eau))
+            ctx.move_to(mx, my); ctx.curve_to(mx + math.sin(ang) * 46 * s, my, mx + math.sin(ang) * 60 * s, my + 50 * s, mx + math.sin(ang) * 66 * s + 3 * math.sin(t * 23), my + 130 * s); ctx.stroke()
+
+def draw_chameau(ctx, x, y, s, t, facing=1, ph=0.0, walk=0.0, kneel=0.0, drink=0.0, blink=True, emotion='calme', charge=True, col=('#d9a866', '#b6803f')):
+    """Chameau (Genèse 24.10) : (x, y) = au sol sous le milieu du corps ; longueur ~520*s, hauteur ~470*s.
+    kneel (0..1) : agenouillé (24.11) ; drink (0..1) : tête baissée vers l'abreuvoir ; charge : couverture colorée."""
+    ctx.save(); ctx.translate(x, y); ctx.scale(facing * s, s)
+    bob = abs(math.sin(t * 4 + ph)) * 7 * walk + math.sin(t * 1.3 + ph) * 3
+    k = ease(kneel); by = -230 + 150 * k - bob
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+    legs = [(-120, 0.0, 1), (100, PI, 1), (-76, PI, 0), (142, 0.0, 0)]
+    for lx, phase, far in legs:
+        sw = math.sin(t * 4 + ph + phase) * 26 * walk
+        c = col[1] if far else col[0]
+        kx, ky = lerp(lx + sw * 0.4, lx + 52, k), lerp((by + 0) * 0.5 + 20, -34, k)
+        fx, fy = lerp(lx + sw, lx - 26, k), lerp(-10, -12, k)
+        for w_, cc in ((40, INK), (33, c)):
+            ctx.set_line_width(w_); ctx.set_source_rgba(*hx(cc, 0.45 if cc == INK else 1))
+            ctx.move_to(lx, by + 40); ctx.line_to(kx, ky); ctx.line_to(fx, fy); ctx.stroke()
+        ellipse_path(ctx, fx + 6, -8, 27, 13); ctx.set_source_rgba(*hx('#7a5430')); ctx.fill()
+    ctx.set_line_width(12); ctx.set_source_rgba(*hx(col[1])); ctx.move_to(-168, by - 10)
+    ctx.curve_to(-205, by + 10, -200 + 8 * math.sin(t * 2 + ph), by + 50, -206 + 10 * math.sin(t * 2 + ph), by + 76); ctx.stroke()
+    # corps et bosse
+    ctx.move_to(-180, by); ctx.curve_to(-178, by - 58, -132, by - 66, -100, by - 70); ctx.curve_to(-58, by - 156, 14, by - 156, 56, by - 72)
+    ctx.curve_to(104, by - 58, 166, by - 52, 180, by - 8); ctx.curve_to(186, by + 62, 110, by + 78, 0, by + 76); ctx.curve_to(-116, by + 78, -186, by + 58, -180, by)
+    ctx.close_path(); ctx.set_source(lg(0, by - 150, 0, by + 80, [(0, col[0], 1), (1, col[1], 1)])); ctx.fill_preserve(); _outline(ctx, 3.5)
+    if charge:
+        ctx.move_to(-96, by - 74); ctx.curve_to(-58, by - 160, 14, by - 160, 52, by - 74); ctx.line_to(66, by + 8); ctx.line_to(-108, by + 8); ctx.close_path()
+        ctx.set_source_rgba(*hx('#a8483a')); ctx.fill_preserve(); _outline(ctx, 3)
+        for i, cc in enumerate(('#f6c453', '#3f8a8a', '#f2e0c0')):
+            ctx.set_line_width(9); ctx.set_source_rgba(*hx(cc)); ctx.move_to(-102 + 2 * i, by - 52 + i * 22); ctx.line_to(58 + i * 2, by - 52 + i * 22); ctx.stroke()
+        for i in range(8):
+            px = -100 + i * 22; ctx.arc(px, by + 22 + 3 * math.sin(t * 5 + i), 7, 0, 2 * PI); ctx.set_source_rgba(*hx('#f6c453')); ctx.fill()
+    # cou et tête
+    d = ease(drink)
+    hx_, hy_ = lerp(268, 300, d), lerp(by - 168, -70, d) + 4 * math.sin(t * 1.5 + ph)
+    for w_, cc in ((74, INK), (66, col[0])):
+        ctx.set_line_width(w_); ctx.set_source_rgba(*hx(cc, 0.45 if cc == INK else 1))
+        ctx.move_to(150, by - 6); ctx.curve_to(262, by + 40 + 40 * d, lerp(236, 300, d), lerp(by - 80, by + 20, d), hx_ - 8, hy_); ctx.stroke()
+    ctx.save(); ctx.translate(hx_, hy_); ctx.rotate(0.5 * d)
+    for ex in (-30, -6):
+        ellipse_path(ctx, ex, -44, 10, 22, -0.4); ctx.set_source_rgba(*hx(col[1])); ctx.fill_preserve(); _outline(ctx, 2)
+    ellipse_path(ctx, 0, -6, 52, 42); ctx.set_source_rgba(*hx(col[0])); ctx.fill_preserve(); _outline(ctx, 3)
+    ellipse_path(ctx, 42, 8, 40, 28, 0.12); ctx.set_source_rgba(*hx('#ecc896')); ctx.fill_preserve(); _outline(ctx, 2.5)
+    eye(ctx, 6, -16, 17, t, ph=ph, look=(0.5, 0.0), emotion=emotion, blink=blink, iris=HUMAN_IRIS)
+    brow(ctx, 6, -40, 24, emotion, col=col[1])
+    ctx.arc(62, 0, 4, 0, 2 * PI); ctx.set_source_rgba(*hx('#5a3a22')); ctx.fill()
+    ctx.set_line_width(4); ctx.set_source_rgba(*hx('#5a3a22')); ctx.move_to(32, 20); ctx.curve_to(44, 28, 58, 26, 68, 18); ctx.stroke()
+    blush(ctx, -10, 8, 14, 0.45)
+    ctx.restore()
+    ctx.restore()
+
+def draw_arc(ctx, x, y, s, ang=0.0, carquois=True):
+    """Arc et carquois d'Ésaü (Genèse 27.3)."""
+    ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.scale(s, s)
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    if carquois:
+        ctx.save(); ctx.translate(-70, 20); ctx.rotate(-0.4)
+        rr(ctx, -26, -80, 52, 180, 18); ctx.set_source_rgba(*hx('#8a5a30')); ctx.fill_preserve(); _outline(ctx, 2.5)
+        for i in (-12, 0, 12):
+            ctx.set_line_width(6); ctx.set_source_rgba(*hx('#d9b878')); ctx.move_to(i, -80); ctx.line_to(i * 1.4, -140); ctx.stroke()
+            ctx.move_to(i * 1.4, -148); ctx.line_to(i * 1.4 - 10, -122); ctx.line_to(i * 1.4 + 10, -122); ctx.close_path(); ctx.set_source_rgba(*hx('#c8482a')); ctx.fill()
+        ctx.restore()
+    ctx.set_line_width(14); ctx.set_source_rgba(*hx('#7a4f2a')); ctx.move_to(0, -170); ctx.curve_to(90, -110, 90, 110, 0, 170); ctx.stroke()
+    ctx.set_line_width(3); ctx.set_source_rgba(*hx('#f2ead8')); ctx.move_to(0, -170); ctx.line_to(0, 170); ctx.stroke()
+    ctx.restore()
+
+
+def draw_ane(ctx, x, y, s, t, facing=1, ph=0.0, walk=0.0, graze=0.0, emotion='joie', sac=True):
+    """Âne de voyage (Genèse 22.3 : « sella son âne »).
+    Fiche : poil gris-brun #9A8A7C (ombre #7D6E62), museau et ventre crème #E6DACA, longues oreilles (intérieur rose brun),
+    crinière courte et houppe de queue brun foncé #4A3A30, sabots #2A201A, tapis de selle rouge brique #B0503A à liseré crème.
+    (x, y) = le sol sous le corps ; ≈ 330*s de long, 330*s de haut."""
+    ctx.save(); ctx.translate(x, y); ctx.scale(facing * s, s)
+    br = math.sin(t * 2.0 + ph) * 2.5
+    for k, lx in enumerate((-86, -50, 46, 82)):
+        sw = math.sin(t * 7 + ph + k * PI + (0.6 if k > 1 else 0)) * 0.3 * walk
+        _leg(ctx, lx, -112, 0, 24, '#8a7b6e' if k % 2 else '#75665a', sw, hoof='#2a201a')
+    ta = math.sin(t * 3.0 + ph) * 0.12
+    ctx.save(); ctx.translate(-122, -165 + br); ctx.rotate(0.35 + ta)
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_line_width(13); ctx.set_source_rgba(*hx('#8a7b6e')); ctx.move_to(0, 0); ctx.line_to(-6, 74); ctx.stroke()
+    ellipse_path(ctx, -7, 88, 13, 22); ctx.set_source_rgba(*hx('#4a3a30')); ctx.fill(); ctx.restore()
+    ellipse_path(ctx, -18, -150 + br, 118, 66); ctx.set_source(lg(0, -216, 0, -84, [(0, '#a6968a', 1), (1, '#7d6e62', 1)])); ctx.fill_preserve(); _outline(ctx, 3)
+    ellipse_path(ctx, -10, -112 + br, 76, 22); ctx.set_source_rgba(*hx('#e6daca', 0.9)); ctx.fill()
+    if sac:
+        rr(ctx, -74, -222 + br, 110, 84, 18); ctx.set_source_rgba(*hx('#b0503a')); ctx.fill_preserve(); _outline(ctx, 2.6)
+        ctx.set_line_width(7); ctx.set_source_rgba(*hx('#ecdcb4')); ctx.move_to(-70, -156 + br); ctx.line_to(32, -156 + br); ctx.stroke()
+    nod = math.sin(t * 7 + ph) * 4 * walk + 70 * graze
+    # encolure
+    ctx.move_to(46, -196 + br); ctx.curve_to(86, -240, 104, -268 + nod, 128, -276 + nod)
+    ctx.line_to(158, -226 + nod); ctx.curve_to(128, -190, 108, -140, 78, -128 + br); ctx.close_path()
+    ctx.set_source_rgba(*hx('#94857a')); ctx.fill_preserve(); _outline(ctx, 2.8)
+    ctx.set_line_width(14); ctx.set_source_rgba(*hx('#4a3a30')); ctx.move_to(58, -208 + br); ctx.curve_to(90, -246, 104, -272 + nod, 128, -282 + nod); ctx.stroke()
+    ctx.save(); ctx.translate(146, -254 + nod); ctx.rotate(0.28 + 0.5 * graze)
+    for k, (ex, a) in enumerate(((-22, -0.42), (10, 0.1))):
+        ctx.save(); ctx.translate(ex, -30); ctx.rotate(a + 0.12 * math.sin(t * 2.3 + ph + 2 * k))
+        ellipse_path(ctx, 0, -40, 15, 48); ctx.set_source_rgba(*hx('#94857a')); ctx.fill_preserve(); _outline(ctx, 2.5)
+        ellipse_path(ctx, 0, -38, 7, 34); ctx.set_source_rgba(*hx('#c99a8c')); ctx.fill(); ctx.restore()
+    ellipse_path(ctx, 6, 2, 44, 38); ctx.set_source_rgba(*hx('#9a8a7c')); ctx.fill_preserve(); _outline(ctx, 2.8)
+    ellipse_path(ctx, 34, 20, 34, 25); ctx.set_source_rgba(*hx('#e6daca')); ctx.fill_preserve(); _outline(ctx, 2.6)
+    ctx.set_source_rgba(*hx('#4a3a30')); ctx.arc(52, 14, 4.5, 0, 2 * PI); ctx.fill()
+    ctx.set_line_width(3); ctx.move_to(28, 34); ctx.curve_to(36, 40, 46, 38, 52, 33); ctx.stroke()
+    eye(ctx, -2, -8, 12, t, ph=ph, look=(0.4, 0.1), emotion=emotion)
+    brow(ctx, -2, -26, 14, emotion, col='#4a3a30')
+    ctx.restore()
+    ctx.restore()
+
+
+def draw_belier(ctx, x, y, s, t, facing=1, ph=0.0, emotion='surprise', walk=0.0, graze=0.0):
+    """Bélier (Genèse 22.13) : le mouton de la série avec deux grandes cornes enroulées, brun clair #B98A52."""
+    draw_mouton(ctx, x, y, s, t, facing=facing, emotion=emotion, ph=ph, walk=walk, graze=graze)
+    ctx.save(); ctx.translate(x, y); ctx.scale(facing * s, s)
+    br = math.sin(t * 2.0 + ph) * 2
+    hy = -34 + br + 34 * graze
+    ctx.translate(92, hy); ctx.rotate(0.5 * graze)
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+    for sd in (-1, 1):
+        pts = []
+        for i in range(34):
+            u = i / 33.0
+            a = -PI * 0.83 + u * 2.0 * PI * 0.9
+            r = 36 * (1 - 0.55 * u)
+            pts.append((sd * (60 + math.cos(a) * r), -18 + math.sin(a) * r))
+        for w, col in ((20, '#5a3a20'), (15, '#b98a52')):
+            ctx.set_line_width(w); ctx.set_source_rgba(*hx(col))
+            ctx.move_to(*pts[0])
+            for p in pts[1:]: ctx.line_to(*p)
+            ctx.stroke()
+        ctx.set_line_width(2.5); ctx.set_source_rgba(*hx('#7a5430'))
+        for i in range(4, 30, 4):
+            px, py = pts[i]; ctx.move_to(px - 6, py - 4); ctx.line_to(px + 6, py + 4); ctx.stroke()
+    ctx.restore()
