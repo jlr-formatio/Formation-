@@ -1,0 +1,33 @@
+# Épisode 23 — Genèse 32.22-32 (Louis Segond 1910). id, voix (N narrateur | G Voix de Dieu, citations exactes seulement), texte dit
+LINES = [
+ ("n01","N","Toute une nuit, Jacob lutte avec un homme mystérieux, et il ne le lâche pas !"),
+ ("n02","N","Jacob rentrait au pays, et il avait très peur de revoir son frère Ésaü."),
+ ("n03","N","Une nuit, il fit passer le gué de Jabbok à ses deux femmes, ses deux servantes et ses onze enfants."),
+ ("n04","N","Jacob demeura seul."),
+ ("n05","N","Alors un homme lutta avec lui jusqu'au lever de l'aurore."),
+ ("n06","N","Voyant qu'il ne pouvait le vaincre, cet homme le frappa à l'emboîture de la hanche, qui se démit."),
+ ("n07","N","L'homme dit : Laisse-moi aller, car l'aurore se lève."),
+ ("n08","N","Jacob répondit : Je ne te laisserai point aller, que tu ne m'aies béni."),
+ ("n09","N","Il lui dit : Quel est ton nom ? Et il répondit : Jacob."),
+ ("n10","N","Il dit encore : Ton nom ne sera plus Jacob, mais tu seras appelé Israël ; car tu as lutté avec Dieu et avec des hommes, et tu as été vainqueur."),
+ ("n11","N","Jacob voulut connaître son nom. Il répondit : Pourquoi demandes-tu mon nom ? Et il le bénit là."),
+ ("n12","N","Jacob appela ce lieu Péniel : car, dit-il, j'ai vu Dieu face à face, et mon âme a été sauvée."),
+ ("n13","N","Le soleil se levait quand il passa Péniel. Jacob boitait de la hanche."),
+ ("n14","N","Et toi, connais-tu bien Jacob, Ésaü, Rebecca et les autres personnages de la Bible ? Teste-toi avec notre quiz gratuit : le lien est dans le commentaire !"),
+ ("n15","N","Pour voir la suite, abonne-toi à la chaîne Le Fil des Alliances !"),
+ ("n16","N","Et toi, qu'est-ce qui t'aide à ne pas abandonner ?"),
+]
+SUB = {
+    'n01': "Toute une nuit, Jacob lutte avec un homme mystérieux, et il ne le lâche pas\xa0!",
+    'n06': "Voyant qu'il ne pouvait le vaincre, cet homme le frappa à l'emboîture de la hanche, qui se démit.",
+    'n07': "L'homme dit\xa0: «\xa0Laisse-moi aller, car l'aurore se lève.\xa0»",
+    'n08': "Jacob répondit\xa0: «\xa0Je ne te laisserai point aller, que tu ne m'aies béni.\xa0»",
+    'n09': "Il lui dit\xa0: «\xa0Quel est ton nom\xa0?\xa0» Et il répondit\xa0: «\xa0Jacob.\xa0»",
+    'n10': "Il dit encore\xa0: «\xa0Ton nom ne sera plus Jacob, mais tu seras appelé Israël\xa0; car tu as lutté avec Dieu et avec des hommes, et tu as été vainqueur.\xa0»",
+    'n11': "Jacob voulut connaître son nom. Il répondit\xa0: «\xa0Pourquoi demandes-tu mon nom\xa0?\xa0» Et il le bénit là.",
+    'n12': "Jacob appela ce lieu Peniel\xa0: car, dit-il, «\xa0j'ai vu Dieu face à face, et mon âme a été sauvée.\xa0»",
+    'n13': "Le soleil se levait quand il passa Peniel. Jacob boitait de la hanche.",
+    'n14': "Et toi, connais-tu bien Jacob, Ésaü, Rebecca et les autres personnages de la Bible\xa0? Teste-toi avec notre quiz gratuit\xa0: le\xa0lien\xa0est\xa0dans\xa0le\xa0commentaire\xa0!",
+    'n15': "Pour voir la suite, abonne-toi à la chaîne Le\xa0Fil\xa0des\xa0Alliances\xa0!",
+    'n16': "Et toi, qu'est-ce qui t'aide à ne pas abandonner\xa0?",
+}
