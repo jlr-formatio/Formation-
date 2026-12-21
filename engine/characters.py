@@ -970,14 +970,15 @@ def draw_esau(ctx, x, y, s, t, facing=1, emotion='joie', ph=0.0, pose='down', lo
             ctx.move_to(px + d * 0.55, py); ctx.line_to(px + d * 1.15, py - 12); ctx.stroke()
     ctx.restore()
 
-def draw_jacob(ctx, x, y, s, t, age='jeune', facing=1, emotion='joie', ph=0.0, pose='down', look=(0.3, 0.0), lid=1.0, blink=True, tilt=0.0, talk=0.0, poil=0.0):
+def draw_jacob(ctx, x, y, s, t, age='jeune', facing=1, emotion='joie', ph=0.0, pose='down', look=(0.3, 0.0), lid=1.0, blink=True, tilt=0.0, talk=0.0, poil=0.0, habit=False):
     """Jacob, frère jumeau d'Ésaü, « homme tranquille, qui restait sous les tentes » (Genèse 25.27). Plans taille.
     Fiche : peau #C68A5E, cheveux lisses brun noir (#3A2418 → #1E120C), tunique violet indigo (#7A62B0 → #54408A, col #F2E0C0).
     age : 'jeune' (sans barbe), 'adulte' (courte barbe brune), 'vieux' (cheveux et longue barbe gris blanc, Genèse 37).
     poil (0..1) : peaux de chevreaux sur les mains et le cou (Genèse 27.16)."""
     hair = ('#d8d4cc', '#a8a298') if age == 'vieux' else ('#3a2418', '#1e120c')
     beard = {'jeune': None, 'adulte': ('#3a2418', '#1e120c', 'court'), 'vieux': ('#eeece6', '#c8c2b6')}[age]
-    _man(ctx, x, y, s, t, '#c68a5e', hair, ('#7a62b0', '#54408a', '#f2e0c0'), facing, emotion, ph, pose, look, lid, blink, talk, tilt, 'court', beard)
+    tun = ('#6a7a3a', '#4a5a24', '#d9c9a0') if habit else ('#7a62b0', '#54408a', '#f2e0c0')   # habit : les vêtements d'Ésaü (27.15)
+    _man(ctx, x, y, s, t, '#c68a5e', hair, tun, facing, emotion, ph, pose, look, lid, blink, talk, tilt, 'court', beard)
     if poil > 0:
         ctx.save(); ctx.translate(x, y + math.sin(t * 1.6 + ph) * 3 * s); ctx.scale(facing * s, s)
         p = _pose(pose); ctx.push_group()
@@ -1155,4 +1156,30 @@ def draw_belier(ctx, x, y, s, t, facing=1, ph=0.0, emotion='surprise', walk=0.0,
         ctx.set_line_width(2.5); ctx.set_source_rgba(*hx('#7a5430'))
         for i in range(4, 30, 4):
             px, py = pts[i]; ctx.move_to(px - 6, py - 4); ctx.line_to(px + 6, py + 4); ctx.stroke()
+    ctx.restore()
+
+
+def draw_chevreau(ctx, x, y, s, t, facing=1, ph=0.0, hop=0.0):
+    """Chevreau (Genèse 27.9) : poil caramel #B9824A à ventre crème, petites cornes, oreilles longues, grands yeux.
+    (x, y) = le sol sous le corps ; ≈ 200*s de long."""
+    ctx.save(); ctx.translate(x, y - abs(math.sin(t * 5 + ph)) * 34 * hop); ctx.scale(facing * s, s)
+    for k, lx in enumerate((-48, -24, 30, 52)):
+        _leg(ctx, lx, -62, 0, 15, '#a06c3a' if k % 2 else '#8a5a2e', math.sin(t * 8 + ph + k * PI) * 0.25 * hop, hoof='#2a201a')
+    ellipse_path(ctx, -2, -76, 72, 42); ctx.set_source(lg(0, -118, 0, -34, [(0, '#c99258', 1), (1, '#a8743f', 1)])); ctx.fill_preserve(); _outline(ctx, 3)
+    ellipse_path(ctx, 2, -52, 46, 14); ctx.set_source_rgba(*hx('#f0e0c4')); ctx.fill()
+    ctx.move_to(-70, -92); ctx.curve_to(-92, -122, -78, -128, -60, -104); ctx.set_source_rgba(*hx('#a8743f')); ctx.fill_preserve(); _outline(ctx, 2.5)
+    ctx.move_to(38, -96); ctx.curve_to(52, -136, 66, -140, 80, -132); ctx.line_to(84, -102); ctx.curve_to(72, -86, 56, -74, 46, -72); ctx.close_path()
+    ctx.set_source_rgba(*hx('#b9824a')); ctx.fill_preserve(); _outline(ctx, 2.6)
+    ctx.save(); ctx.translate(80, -132); ctx.rotate(math.sin(t * 2.2 + ph) * 0.06)
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_line_width(9); ctx.set_source_rgba(*hx('#e8d8b0'))
+    for hx0 in (-10, 14): ctx.move_to(hx0, -24); ctx.curve_to(hx0 - 4, -44, hx0 - 14, -48, hx0 - 18, -46); ctx.stroke()
+    for sd in (-1, 1):
+        ctx.save(); ctx.translate(sd * 28, -10); ctx.rotate(sd * (0.45 + 0.15 * math.sin(t * 3 + ph + sd)))
+        ellipse_path(ctx, sd * 20, 0, 26, 10); ctx.set_source_rgba(*hx('#a8743f')); ctx.fill_preserve(); _outline(ctx, 2.2); ctx.restore()
+    ellipse_path(ctx, 0, 0, 34, 32); ctx.set_source_rgba(*hx('#c99258')); ctx.fill_preserve(); _outline(ctx, 2.8)
+    ellipse_path(ctx, 6, 14, 22, 15); ctx.set_source_rgba(*hx('#f0e0c4')); ctx.fill()
+    eye(ctx, -11, -7, 9.5, t, ph=ph, look=(0.3, 0.1)); eye(ctx, 15, -7, 9.5, t, ph=ph, look=(0.3, 0.1))
+    ctx.set_source_rgba(*hx('#7a4a3a')); ellipse_path(ctx, 8, 9, 6, 4); ctx.fill()
+    ctx.set_line_width(2.5); ctx.move_to(2, 18); ctx.curve_to(6, 22, 11, 22, 15, 18); ctx.stroke()
+    ctx.restore()
     ctx.restore()
