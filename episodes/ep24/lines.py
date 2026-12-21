@@ -1,0 +1,31 @@
+# Épisode 24 — Genèse 37.1-11 (Louis Segond 1910). id, voix (N narrateur | G Voix de Dieu, citations exactes seulement), texte dit
+LINES = [
+ ("n01","N","Le soleil, la lune et onze étoiles se prosternent devant un garçon ! Qui est-il ?"),
+ ("n02","N","Joseph, âgé de dix-sept ans, faisait paître le troupeau avec ses frères. Et il rapportait à leur père leurs mauvais propos."),
+ ("n03","N","Israël, le nouveau nom de Jacob, aimait Joseph plus que tous ses autres fils, parce qu'il l'avait eu dans sa vieillesse."),
+ ("n04","N","Et il lui fit une tunique de plusieurs couleurs !"),
+ ("n05","N","Ses frères virent que leur père l'aimait plus qu'eux tous, et ils le prirent en haine. Ils ne pouvaient lui parler avec amitié."),
+ ("n06","N","Joseph eut un songe, et il le raconta : Écoutez donc ce songe que j'ai eu !"),
+ ("n07","N","Nous étions à lier des gerbes au milieu des champs ; et voici, ma gerbe se leva et se tint debout."),
+ ("n08","N","Et vos gerbes l'entourèrent et se prosternèrent devant elle !"),
+ ("n09","N","Ses frères lui dirent : Est-ce que tu régneras sur nous ? Et ils le haïrent encore davantage."),
+ ("n10","N","Joseph eut encore un songe : le soleil, la lune et onze étoiles se prosternaient devant moi !"),
+ ("n11","N","Son père le réprimanda : Faut-il que nous venions, moi, ta mère et tes frères, nous prosterner en terre devant toi ?"),
+ ("n12","N","Ses frères eurent de l'envie contre lui, mais son père garda le souvenir de ces choses."),
+ ("n13","N","Et toi, connais-tu bien Joseph, Jacob et les autres personnages de la Bible ? Teste-toi avec notre quiz gratuit : le lien est dans le commentaire !"),
+ ("n14","N","Pour voir la suite, abonne-toi à la chaîne Le Fil des Alliances !"),
+ ("n15","N","Et toi, comment réagis-tu quand un autre réussit mieux que toi ?"),
+]
+SUB = {
+    'n01': "Le soleil, la lune et onze étoiles se prosternent devant un garçon\xa0! Qui est-il\xa0?",
+    'n04': "Et il lui fit une tunique de plusieurs couleurs\xa0!",
+    'n06': "Joseph eut un songe, et il le raconta\xa0: «\xa0Écoutez donc ce songe que j'ai eu\xa0!\xa0»",
+    'n07': "«\xa0Nous étions à lier des gerbes au milieu des champs\xa0; et voici, ma gerbe se leva et se tint debout.\xa0»",
+    'n08': "«\xa0Et vos gerbes l'entourèrent et se prosternèrent devant elle\xa0!\xa0»",
+    'n09': "Ses frères lui dirent\xa0: «\xa0Est-ce que tu régneras sur nous\xa0?\xa0» Et ils le haïrent encore davantage.",
+    'n10': "Joseph eut encore un songe\xa0: «\xa0le soleil, la lune et onze étoiles se prosternaient devant moi\xa0!\xa0»",
+    'n11': "Son père le réprimanda\xa0: «\xa0Faut-il que nous venions, moi, ta mère et tes frères, nous prosterner en terre devant toi\xa0?\xa0»",
+    'n13': "Et toi, connais-tu bien Joseph, Jacob et les autres personnages de la Bible\xa0? Teste-toi avec notre quiz gratuit\xa0: le\xa0lien\xa0est\xa0dans\xa0le\xa0commentaire\xa0!",
+    'n14': "Pour voir la suite, abonne-toi à la chaîne Le\xa0Fil\xa0des\xa0Alliances\xa0!",
+    'n15': "Et toi, comment réagis-tu quand un autre réussit mieux que toi\xa0?",
+}
