@@ -488,7 +488,7 @@ def build_subs():
     out = []
     for (i, v, t) in EP.LINES:
         txt = EP.SUB.get(i, t)
-        sents = [s for s in re.split(r'(?<=[.!?…:])\s+', txt) if s.strip()]
+        sents = [s for s in re.split(r'(?<=[.!?…:»])[ \t\n]+', txt) if s.strip()]   # les espaces insécables ne coupent pas
         chunks = []
         for s in sents:
             ls = wrap(c, s, 900)
