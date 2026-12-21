@@ -1699,7 +1699,7 @@ def count_sparks(ctx, t, t0, n, region=(60, 120, 1020, 760), seed=71, grow=1.0):
 
 
 # ================================================================ aides propres à l'épisode 16 (les trois visiteurs, Mamré)
-def visitor(ctx, x, y, s, t, ph=0.0, facing=1, col=('#f4efe2', '#d9cfba'), sit=False, walk=0.0, eat=0.0, a=1.0):
+def visitor(ctx, x, y, s, t, ph=0.0, facing=1, col=('#f4efe2', '#d9cfba'), sit=False, walk=0.0, eat=0.0, a=1.0, baton=True, tend=0.0):
     """Un des trois visiteurs (Genèse 18.2, « trois hommes ») : voyageur en long manteau à capuche claire, bâton ;
     le visage reste dans l'ombre douce de la capuche (aucun trait), pour ne jamais donner de visage à Dieu."""
     bob = abs(math.sin(t * 5 + ph)) * 8 * s * walk + math.sin(t * 1.4 + ph) * 2 * s
@@ -1715,12 +1715,12 @@ def visitor(ctx, x, y, s, t, ph=0.0, facing=1, col=('#f4efe2', '#d9cfba'), sit=F
     # ceinture
     ctx.set_line_width(10); ctx.set_source_rgba(*hx('#b08a50')); ctx.move_to(-130, 230); ctx.curve_to(-40, 248, 40, 248, 130, 230); ctx.stroke()
     # bras (manche) : il mange ou tient le bâton
-    arm = -0.4 + 0.4 * math.sin(t * 4 + ph) * eat
+    arm = -0.4 + 0.4 * math.sin(t * 4 + ph) * eat - 1.15 * tend
     ctx.save(); ctx.translate(110, 120); ctx.rotate(arm)
     rr(ctx, -26, 0, 52, 150, 24); ctx.set_source_rgba(*hx(col[0])); ctx.fill_preserve(); _outline(ctx, 2.5)
     ctx.arc(0, 156, 18, 0, 2 * PI); ctx.set_source_rgba(*hx('#a8784e')); ctx.fill()
     ctx.restore()
-    if not sit:
+    if not sit and baton:
         ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_line_width(14); ctx.set_source_rgba(*hx('#7a5232'))
         ctx.move_to(-150, -40); ctx.line_to(-170, h + 40); ctx.stroke()
     # capuche et ombre du visage (sans aucun trait)

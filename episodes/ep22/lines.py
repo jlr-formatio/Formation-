@@ -1,0 +1,32 @@
+# Épisode 22 — Genèse 28.10-22 (Louis Segond 1910). id, voix (N narrateur | G Voix de Dieu, citations exactes seulement), texte dit
+LINES = [
+ ("n01","N","Une échelle entre la terre et le ciel, et des anges qui montent et descendent ! Qui a vu cela ?"),
+ ("n02","N","Jacob partit de Beer Schéba, et s'en alla à Charan. Il fuyait la colère de son frère."),
+ ("n03","N","Le soleil était couché. Il prit une pierre, dont il fit son chevet, et il se coucha."),
+ ("n04","N","Il eut un songe. Une échelle était appuyée sur la terre, et son sommet touchait au ciel."),
+ ("n05","N","Et voici, les anges de Dieu montaient et descendaient par cette échelle."),
+ ("n06","N","L'Éternel se tenait au-dessus d'elle, et il dit :"),
+ ("g01","G","Je suis l'Éternel, le Dieu d'Abraham, ton père, et le Dieu d'Isaac. La terre sur laquelle tu es couché, je la donnerai à toi et à ta postérité."),
+ ("g02","G","Voici, je suis avec toi, je te garderai partout où tu iras, et je te ramènerai dans ce pays."),
+ ("n07","N","Jacob s'éveilla et dit : Certainement, l'Éternel est en ce lieu, et moi, je ne le savais pas !"),
+ ("n08","N","Il eut peur : C'est ici la maison de Dieu, c'est ici la porte des cieux !"),
+ ("n09","N","De bon matin, il dressa la pierre pour monument, et il versa de l'huile sur son sommet."),
+ ("n10","N","Il donna à ce lieu le nom de Béthel : en hébreu, maison de Dieu."),
+ ("n11","N","Puis il fit un vœu : Si Dieu est avec moi et me garde pendant ce voyage, alors l'Éternel sera mon Dieu."),
+ ("n12","N","Et toi, connais-tu bien Abraham, Isaac, Jacob et les autres personnages de la Bible ? Teste-toi avec notre quiz gratuit : le lien est dans le commentaire !"),
+ ("n13","N","Pour voir la suite, abonne-toi à la chaîne Le Fil des Alliances !"),
+ ("n14","N","Et toi, t'es-tu déjà senti seul, loin de chez toi ?"),
+]
+SUB = {
+    'n01': "Une échelle entre la terre et le ciel, et des anges qui montent et descendent\xa0! Qui a vu cela\xa0?",
+    'n06': "L'Éternel se tenait au-dessus d'elle, et il dit\xa0:",
+    'g01': "«\xa0Je suis l'Éternel, le Dieu d'Abraham, ton père, et le Dieu d'Isaac. La terre sur laquelle tu es couché, je la donnerai à toi et à ta postérité.\xa0»",
+    'g02': "«\xa0Voici, je suis avec toi, je te garderai partout où tu iras, et je te ramènerai dans ce pays.\xa0»",
+    'n07': "Jacob s'éveilla et dit\xa0: «\xa0Certainement, l'Éternel est en ce lieu, et moi, je ne le savais pas\xa0!\xa0»",
+    'n08': "Il eut peur\xa0: «\xa0C'est ici la maison de Dieu, c'est ici la porte des cieux\xa0!\xa0»",
+    'n10': "Il donna à ce lieu le nom de Béthel\xa0: en hébreu, «\xa0maison de Dieu\xa0».",
+    'n11': "Puis il fit un vœu\xa0: «\xa0Si Dieu est avec moi et me garde pendant ce voyage… alors l'Éternel sera mon Dieu.\xa0»",
+    'n12': "Et toi, connais-tu bien Abraham, Isaac, Jacob et les autres personnages de la Bible\xa0? Teste-toi avec notre quiz gratuit\xa0: le\xa0lien\xa0est\xa0dans\xa0le\xa0commentaire\xa0!",
+    'n13': "Pour voir la suite, abonne-toi à la chaîne Le\xa0Fil\xa0des\xa0Alliances\xa0!",
+    'n14': "Et toi, t'es-tu déjà senti seul, loin de chez toi\xa0?",
+}
