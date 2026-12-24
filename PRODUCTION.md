@@ -37,12 +37,13 @@ Il parle malgache : tous les messages qui lui sont adressés sont **en malgache,
 - **Public : tout public, familles** (pas « conçue pour les enfants » sur YouTube). Langue simple, imagée, phrases courtes, compréhensible par un enfant de 6 ans sans être infantile. Tutoiement possible (« Et toi… »), jamais de formule réservée aux enfants (« demande à un adulte »).
 - L'épisode se comprend **sans avoir vu les précédents**.
 - **Accroche** dès la première seconde : un son, une image, une question liée au passage. Pas de longue salutation, pas d'introduction identique d'un épisode à l'autre.
+- **PAS d'écran titre (décidé le 24/12/2026, les vues baissaient)** : après la réplique d'accroche `n01`, on enchaîne directement sur le récit (`tl.shot('P02')`), sans `tl.shot('TITLE')` ni phrase du type « Écoute cette histoire ». Début type : `tl.shot('P01'); tl.say('n01', 0.25); tl.wait(0.35)`. Carte de fin : 4 s (`tl.shot('ENDCARD'); tl.wait(4.0)`). Ces règles remplacent l'exemple de `episodes/ep01/` et la durée de 6 s ci-dessous. Modèle à copier : `episodes/ep18/`.
 - **280 à 320 mots prononcés.** Vraies pauses. Expliquer un mot difficile au moment où il sert.
 - **Fidélité** : respecter le sens, l'ordre des événements et l'identité des personnages. **Citations directes = uniquement des paroles présentes dans le passage** (Louis Segond 1910). Pour simplifier une parole difficile, le narrateur la reformule. **N'inventer aucune parole de Dieu ou de Jésus, aucune motivation cachée, aucun miracle.** Psaume, prière ou enseignement : s'appuyer sur ses images, sans inventer d'intrigue.
 - Événements éprouvants : montrer avec pudeur ce qui arrive et les réactions visibles, sans images graphiques.
 - Fondement théologique de la chaîne : protestant réformé.
 - **Avant la question finale**, un seul appel : « Pour voir la suite, abonne-toi à la chaîne Le Fil des Alliances ! » (varier légèrement la formule).
-- **Terminer par une question simple** qui fait repenser au récit, suivie d'environ 3 s de musique seule, puis la carte de fin (6 s).
+- **Terminer par une question simple** qui fait repenser au récit, suivie d'environ 3 s de musique seule, puis la carte de fin (4 s).
 - Si un mot hébreu ou grec est cité dans `meta.md` ou dans un message : l'écrire dans son alphabet d'origine (pas en translittération), avec sa racine.
 
 ## 3. Style visuel (moteur `engine/core.py`)

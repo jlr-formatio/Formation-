@@ -48,9 +48,11 @@ def standard(A, quiz_shot, quiz_line, seed=1, bed_silent=()):
     TL = A.TL; M = TL.M; P = TL.place; S = TL.SPEECH
     rng = np.random.RandomState(seed)
     at = lambda i, fr: P[i] + fr * S[i]
-    A.m(0, pad([hz(n) for n in ['F3', 'C4', 'F4', 'A4']], M['TITLE'] + 0.6, a=1.2, r=1.0, bright=0.4), 0, 0.2)
+    intro = M.get('TITLE', M['P02'])   # depuis l'ép. 18 (24/12) : plus d'écran titre
+    A.m(0, pad([hz(n) for n in ['F3', 'C4', 'F4', 'A4']], intro + 0.6, a=1.2, r=1.0, bright=0.4), 0, 0.2)
     chime(A, 0.25, ['C6', 'E6', 'G6'], 0.3, 0.09, inst=celesta, d=1.2)
-    A.jingle(M['TITLE'] + 0.15); A.jingle(M['ENDCARD'] + 0.2)
+    if 'TITLE' in M: A.jingle(M['TITLE'] + 0.15)
+    A.jingle(M['ENDCARD'] + 0.2)
     A.harp_bed(M['P02'] - 0.2, M[quiz_shot], gain=0.09, silent=bed_silent)
     A.harp_bed(M[quiz_shot], M['ENDCARD'] - 0.3, gain=0.08, step=0.5)
     for i, v, _ in A.EP.LINES:
