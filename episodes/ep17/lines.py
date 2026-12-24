@@ -1,7 +1,6 @@
 # Épisode 17 — Genèse 21.1-7 (Louis Segond 1910). id, voix (N narrateur | G Voix de Dieu, citations exactes seulement), texte dit
 LINES = [
  ("n01","N","Un bébé gazouille dans les bras d'une femme très âgée… et elle rit ! Que s'est-il passé ?"),
- ("n02","N","Voici l'histoire d'une promesse tenue."),
  ("n03","N","Abraham et sa femme Sara étaient vieux. Ils n'avaient jamais eu d'enfant ensemble. Mais Dieu leur avait promis un fils."),
  ("n04","N","Dieu avait même dit à Abraham comment l'appeler : Isaac."),
  ("n05","N","L'Éternel se souvint de ce qu'il avait dit à Sara, et l'Éternel accomplit pour Sara ce qu'il avait promis."),

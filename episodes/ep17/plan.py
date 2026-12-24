@@ -4,8 +4,7 @@ NEXT = "Dieu pourvoira"
 FRISE = None
 
 def plan(tl):
-    tl.shot('P01'); tl.say('n01', 0.5); tl.say('n02', 0.5); tl.wait(0.7)
-    tl.shot('TITLE'); tl.wait(4.6)
+    tl.shot('P01'); tl.say('n01', 0.25); tl.wait(0.35)
     tl.shot('P02'); tl.say('n03', 0.5); tl.wait(0.4)
     tl.shot('P03'); tl.say('n04', 0.5); tl.wait(0.6)
     tl.shot('P04'); tl.say('n05', 0.4); tl.wait(0.4)
@@ -21,5 +20,5 @@ def plan(tl):
     tl.shot('P14'); tl.say('n16', 0.5); tl.wait(0.6)
     tl.shot('P15'); tl.say('n17', 0.5); tl.say('n18', 0.5)
     tl.mark('answer'); tl.wait(3.2)
-    tl.shot('ENDCARD'); tl.wait(6.0)
+    tl.shot('ENDCARD'); tl.wait(4.0)
     tl.quiz = [tl.end('n18') - 0.45]
