@@ -1183,3 +1183,47 @@ def draw_chevreau(ctx, x, y, s, t, facing=1, ph=0.0, hop=0.0):
     ctx.set_line_width(2.5); ctx.move_to(2, 18); ctx.curve_to(6, 22, 11, 22, 15, 18); ctx.stroke()
     ctx.restore()
     ctx.restore()
+
+# ---------------------------------------------------------------- épisode 25 : les Ismaélites ; épisode 26 : les officiers de Pharaon
+def draw_ismaelite(ctx, x, y, s, t, facing=1, emotion='calme', ph=0.0, pose='down', look=(0.3, 0.0), lid=1.0, blink=True, tilt=0.0, talk=0.0):
+    """Un marchand ismaélite de la caravane de Galaad (Genèse 37.25-28). Plans taille.
+    Fiche : peau #8D5A3B, courte barbe noire (#2A1A12 → #140C08), tunique de lin crème (#F2EAD8 → #C9B48A, col #8A5A2A),
+    foulard de tête crème rayé de brun (#E9DFC8 / #B8884A) retenu par un cordon brun foncé (#3A2A1E), pans qui retombent sur les épaules."""
+    _man(ctx, x, y, s, t, '#8d5a3b', ('#2a1a12', '#140c08'), ('#f2ead8', '#c9b48a', '#8a5a2a'), facing, emotion, ph, pose, look, lid, blink, talk, tilt,
+         'court', ('#2a1a12', '#140c08', 'court'))
+    ctx.save(); ctx.translate(x, y + math.sin(t * 1.6 + ph) * 3 * s); ctx.scale(facing * s, s); ctx.rotate(tilt + 0.03 * math.sin(t * 1.1 + ph))
+    for sd in (-1, 1):   # pans qui retombent sur les épaules
+        ctx.move_to(sd * 100, 20); ctx.curve_to(sd * 124, 70, sd * 128, 130, sd * 106, 176); ctx.line_to(sd * 70, 150)
+        ctx.curve_to(sd * 82, 110, sd * 84, 70, sd * 90, 34); ctx.close_path()
+        ctx.set_source(lg(0, 20, 0, 176, [(0, '#efe6d0', 1), (1, '#d3c09a', 1)])); ctx.fill_preserve(); _outline(ctx, 2.5)
+    ctx.move_to(-102, 24); ctx.curve_to(-120, -100, -56, -146, 0, -144); ctx.curve_to(56, -146, 120, -100, 102, 24)
+    ctx.curve_to(98, -16, 78, -52, 44, -60); ctx.curve_to(10, -54, -30, -54, -56, -60); ctx.curve_to(-84, -50, -98, -18, -102, 24); ctx.close_path()
+    ctx.set_source(lg(0, -146, 0, 24, [(0, '#f4ecd8', 1), (1, '#dccaa4', 1)])); ctx.fill_preserve(); _outline(ctx, 2.5)
+    ctx.save(); ctx.clip_preserve(); ctx.set_line_width(7); ctx.set_source_rgba(*hx('#b8884a', 0.75))
+    for k in range(-4, 5): ctx.move_to(k * 28 - 6, -150); ctx.curve_to(k * 34, -110, k * 30, -80, k * 24, -40); ctx.stroke()
+    ctx.restore()
+    ctx.set_line_width(15); ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_source_rgba(*hx('#3a2a1e'))
+    ctx.move_to(-98, -38); ctx.curve_to(-50, -66, 50, -66, 98, -38); ctx.stroke()
+    ctx.restore()
+
+def draw_officier(ctx, x, y, s, t, kind='echanson', facing=1, emotion='calme', ph=0.0, pose='down', look=(0.3, 0.0), lid=1.0, blink=True, tilt=0.0, talk=0.0):
+    """Un officier de Pharaon, en prison (Genèse 40.1-2) : kind 'echanson' = le chef des échansons (celui qui sert la coupe), 'panetier' = le chef des panetiers. Plans taille.
+    Fiche : coiffure égyptienne noire (#1E1A1A → #0C0A0A) coupée droit aux joues, bandeau d'or (#E2B33A) ; visage sans barbe ;
+    large collier d'or, de turquoise et de rouge ; échanson : peau #A86B45, tunique de lin blanc (#F6F1E4 → #D9CFBA) ;
+    panetier : peau #8D5A3B, tunique de lin ocre clair (#EBCB8E → #C99F58)."""
+    if kind == 'echanson': skin, tun = '#a86b45', ('#f6f1e4', '#d9cfba', '#e2b33a')
+    else: skin, tun = '#8d5a3b', ('#ebcb8e', '#c99f58', '#e2b33a')
+    _man(ctx, x, y, s, t, skin, ('#1e1a1a', '#0c0a0a'), tun, facing, emotion, ph, pose, look, lid, blink, talk, tilt, 'court', None)
+    ctx.save(); ctx.translate(x, y + math.sin(t * 1.6 + ph) * 3 * s); ctx.scale(facing * s, s)
+    cols = ('#e2b33a', '#2aa6a0', '#c0392b') if kind == 'echanson' else ('#c0392b', '#e2b33a', '#2aa6a0')
+    for k, c in enumerate(cols):   # collier large (demi-cercles concentriques)
+        ctx.arc(0, 108, 128 - k * 22, 0.12 * PI, 0.88 * PI); ctx.set_line_width(20); ctx.set_line_cap(cairo.LINE_CAP_BUTT); ctx.set_source_rgba(*hx(c)); ctx.stroke()
+    ctx.rotate(tilt + 0.03 * math.sin(t * 1.1 + ph))
+    ctx.move_to(-110, 112); ctx.curve_to(-126, -20, -100, -132, 0, -138); ctx.curve_to(100, -132, 126, -20, 110, 112); ctx.line_to(86, 112)
+    ctx.curve_to(90, 50, 96, 0, 88, -40); ctx.curve_to(60, -62, 20, -66, 0, -62); ctx.curve_to(-20, -66, -60, -62, -88, -40)
+    ctx.curve_to(-96, 0, -90, 50, -86, 112); ctx.close_path()
+    ctx.set_source(lg(0, -138, 0, 112, [(0, '#2a2424', 1), (1, '#0c0a0a', 1)])); ctx.fill_preserve(); _outline(ctx, 2.5)
+    ctx.set_source_rgba(1, 1, 1, 0.14); ellipse_path(ctx, -36, -104, 40, 9, -0.25); ctx.fill()
+    ctx.set_line_width(13); ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_source_rgba(*hx('#e2b33a'))
+    ctx.move_to(-96, -52); ctx.curve_to(-50, -76, 50, -76, 96, -52); ctx.stroke()
+    ctx.restore()
