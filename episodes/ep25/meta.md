@@ -14,7 +14,7 @@ Quiz biblique gratuit : https://le-fil-des-alliances.pages.dev/quiz-personnages-
 
 **Vidéo associée :** la vidéo longue « Joseph » (épisode 6), si elle est en ligne.
 
-**Publication :** à programmer par vidIQ le 04/01/2027 à 21 h (heure de Madagascar).
+**Publication :** programmé par vidIQ le 04/01/2027 à 21 h (heure de Madagascar), YouTube ID RAYgh2_B2IE.
 
 Durée : 55,9 s.
 Notes (pas dans la vidéo) : le sicle est un poids d'argent ; les Ismaélites (v. 25-28) sont une caravane de marchands venue de Galaad.

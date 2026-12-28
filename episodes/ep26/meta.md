@@ -14,7 +14,7 @@ Quiz biblique gratuit : https://le-fil-des-alliances.pages.dev/quiz-personnages-
 
 **Vidéo associée :** la vidéo longue « Joseph » (épisode 6), si elle est en ligne.
 
-**Publication :** à programmer par vidIQ le 06/01/2027 à 21 h (heure de Madagascar).
+**Publication :** programmé par vidIQ le 06/01/2027 à 21 h (heure de Madagascar), YouTube ID 4XSJuLK-92g.
 
 Notes (pas dans la vidéo) : l'échanson = le grand échanson de Pharaon, chargé de lui servir la coupe.
 Choix de fidélité : le songe et le sort du panetier (v. 16-19, 22) ne sont volontairement pas racontés ; les paroles de Joseph (v. 8, 13-14) suivent Segond.
